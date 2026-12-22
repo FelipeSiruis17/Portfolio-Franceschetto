@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cantina Prosa | Exemplo de site de restaurante</title>
+  <meta name="description" content="Exemplo de site para restaurante com cardápio e reserva, criado por Franceschetto.">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Instrument+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base-exemplo.css?v=1">
+  <link rel="stylesheet" href="faixa-exemplo.css?v=5">
+  <style>
+    :root { --tinta: #A81E14; --texto: #211A16; --texto-2: #5E534B; --papel: #FFFFFF; --linha: #E3D9D6; --mostarda: #F2B632; --madeira: #2A1710; --foco: #A81E14; --larg: 1240px; }
+    body { font-family: "Instrument Sans", system-ui, sans-serif; color: var(--texto); background: var(--papel); font-size: 1.0625rem; }
+    h1, h2, h3, .nome, .dia-nome { font-family: "Yeseva One", Georgia, serif; font-weight: 400; line-height: 1.04; letter-spacing: -.01em; }
+    h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); color: var(--tinta); text-wrap: balance; }
+    ::selection { background: var(--mostarda); color: var(--texto); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 2px solid var(--tinta); background: var(--tinta); color: #fff; font-weight: 600; text-decoration: none; border-radius: 999px; }
+    .btn:hover { background: #7E130B; border-color: #7E130B; }
+    .btn.claro { background: transparent; color: var(--tinta); } .btn.claro:hover { background: var(--tinta); color: #fff; }
+
+    /* A mesa: foto de cima ocupando tudo, com o papel de mesa no meio */
+    .mesa { position: relative; isolation: isolate; overflow: hidden; background: var(--madeira); display: grid; place-items: center; min-height: clamp(600px, calc(100svh - 64px), 980px); padding: clamp(20px, 4svh, 56px) 16px; }
+    .mesa > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+    .papel { width: min(100%, 620px); background: #fff; color: var(--tinta); padding: 14px; box-shadow: 0 2px 3px rgba(20,8,4,.35), 0 22px 50px rgba(20,8,4,.5); transform: rotate(-1.6deg); }
+    .papel-borda { border: 2px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: -8px; padding: clamp(26px, 4.4svh, 44px) clamp(20px, 5vw, 44px) clamp(24px, 3.8svh, 38px); text-align: center; }
+    .nome { font-size: clamp(3.3rem, min(16vw, 13.5svh), 7rem); line-height: .86; letter-spacing: -.025em; }
+    .papel h1 { font-size: clamp(1.35rem, min(5.4vw, 3.6svh), 1.8rem); line-height: 1.2; margin-top: clamp(14px, 2.4svh, 24px); text-wrap: balance; }
+    .papel .lead { margin: 10px auto 0; max-width: 38ch; color: var(--texto); text-wrap: balance; }
+    .estado { display: inline-flex; align-items: center; gap: 9px; margin-top: clamp(12px, 2svh, 20px); font-weight: 600; color: var(--texto); }
+    .estado i { width: 11px; height: 11px; border-radius: 50%; background: #8E857E; } .estado[data-aberto="true"] i { background: #1E8A4C; }
+    .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(14px, 2.4svh, 24px); }
+
+    .barra { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--linha); }
+    .barra .larg { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; min-height: 68px; }
+    .barra .marca { font: 400 1.5rem/1 "Yeseva One", serif; color: var(--tinta); text-decoration: none; padding: 10px 0; }
+    .barra nav { display: flex; align-items: center; gap: 4px 26px; } .barra nav a:not(.btn) { padding: 11px 0; font-weight: 600; text-decoration: none; color: var(--texto); } .barra nav a:not(.btn):hover { color: var(--tinta); text-decoration: underline; text-underline-offset: 6px; }
+    .barra .btn { min-height: 44px; padding: 0 20px; } [id] { scroll-margin-top: 84px; }
+
+    /* Prato de cada dia: o de hoje fica aberto */
+    .semana-sec { padding: clamp(56px, 8vw, 112px) 0 clamp(48px, 6vw, 80px); }
+    .semana-sec p { margin-top: 14px; font-size: 1.15rem; max-width: 52ch; }
+    .dias { display: flex; gap: 10px; height: clamp(380px, 42vw, 560px); margin-top: clamp(28px, 4vw, 48px); }
+    .dia { flex: 1 1 0; min-width: 0; position: relative; overflow: hidden; border: 0; padding: 0; background: var(--madeira); color: #fff; text-align: left; border-radius: 18px; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1); }
+    .dia[aria-expanded="true"] { flex-grow: 6.5; }
+    .dia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.62); transition: filter .4s; } .dia:hover img { filter: brightness(.8); } .dia[aria-expanded="true"] img { filter: none; }
+    .dia::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(25,8,4,.86)); }
+    .dia-texto { position: absolute; z-index: 1; left: clamp(10px, 1vw, 16px); right: 10px; bottom: clamp(16px, 2vw, 26px); }
+    .dia-nome { display: block; font-size: clamp(.95rem, 1.3vw, 1.2rem); white-space: nowrap; }
+    .dia-prato { display: none; font-size: 1.15rem; margin-top: 8px; } .dia[aria-expanded="true"] .dia-prato { display: block; animation: sobe .5s .12s both; } .dia[aria-expanded="true"] .dia-texto { left: clamp(16px, 2vw, 28px); } .dia[aria-expanded="true"] .dia-nome { font-size: clamp(2rem, 4vw, 3.4rem); }
+    @keyframes sobe { from { opacity: 0; transform: translateY(8px); } }
+
+    /* Cardápio impresso em uma folha só */
+    .cardapio { background: var(--tinta); padding: clamp(40px, 6vw, 88px) 16px; }
+    .folha { max-width: 1120px; margin: 0 auto; background: #fff; padding: 14px; box-shadow: 0 18px 44px rgba(50,6,2,.4); }
+    .folha > div { border: 2px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: -8px; padding: clamp(32px, 6vw, 76px) clamp(20px, 6vw, 80px); }
+    .folha h2, .folha .aviso { text-align: center; } .folha .aviso { margin-top: 10px; color: var(--texto-2); }
+    #partes { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(40px, 7vw, 96px); margin-top: clamp(32px, 4vw, 56px); }
+    .parte h3 { font-size: 1.9rem; color: var(--tinta); margin-bottom: 8px; }
+    .item { padding: 11px 0; display: grid; grid-template-columns: 1fr; } .item.tem-foto { grid-template-columns: 1fr 72px; gap: 0 18px; align-items: center; }
+    .item-linha { display: flex; align-items: baseline; gap: 8px; font-weight: 600; font-size: 1.12rem; } .item-linha::before { content: ""; order: 1; flex: 1; min-width: 14px; border-bottom: 2px dotted #C99A94; } .item-linha .valor { order: 2; white-space: nowrap; color: var(--tinta); }
+    .item p { color: var(--texto-2); max-width: 40ch; font-size: 1rem; }
+    .item button { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; border: 0; padding: 0; background: var(--linha); } .item button img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; } .item button:hover img { transform: scale(1.1); }
+
+    /* Salão */
+    .salao { position: relative; min-height: clamp(520px, 56vw, 860px); display: grid; align-items: end; color: #fff; background: var(--madeira); overflow: hidden; isolation: isolate; }
+    .salao > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; } .salao::after { content: ""; position: absolute; inset: 35% 0 0; z-index: -1; background: linear-gradient(transparent, rgba(20,10,6,.86)); }
+    .salao .larg { padding-block: 0 clamp(32px, 5vw, 72px); } .salao h2 { color: #fff; max-width: 14ch; } .salao p { margin-top: 14px; font-size: 1.15rem; max-width: 46ch; }
+    .galeria { display: grid; grid-template-columns: 1fr 1.45fr 1fr; gap: 10px; padding: 10px; } .galeria button { border: 0; padding: 0; overflow: hidden; background: var(--linha); height: clamp(220px, 30vw, 480px); }
+    .galeria img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); } .galeria button:hover img { transform: scale(1.04); }
+
+    /* Reserva: outro papel na mesma mesa */
+    .reservar { min-height: 0; padding-block: clamp(48px, 7vw, 104px); } .reservar > img { object-position: 50% 100%; }
+    .reservar .papel { width: min(100%, 860px); transform: rotate(.7deg); } .reservar .papel-borda { text-align: left; color: var(--texto); padding: clamp(28px, 5vw, 60px) clamp(20px, 5vw, 60px); }
+    .turnos { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 32px; } .turnos strong { display: block; }
+    #form-reserva { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    #form-reserva label, legend { font-weight: 600; display: grid; gap: 8px; align-content: start; } legend { margin-bottom: 8px; padding: 0; }
+    #form-reserva input:not([type="radio"]), select { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #8C7F78; border-radius: 10px; background: #fff; font-weight: 400; }
+    [aria-invalid="true"] { border-color: #B3261E !important; } .inteiro { grid-column: 1 / -1; }
+    .horarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; } .horarios p { font-weight: 400; color: var(--texto-2); grid-column: 1 / -1; }
+    .horarios label { position: relative; } .horarios input { position: absolute; opacity: 0; }
+    .horarios label span { display: grid; place-items: center; align-content: center; min-height: 52px; border: 2px solid var(--tinta); border-radius: 10px; cursor: pointer; line-height: 1.15; } .horarios small { font-weight: 400; font-size: .8rem; }
+    .horarios input:checked + span { background: var(--tinta); color: #fff; } .horarios input:disabled + span { border-color: #DDD3CF; color: #6D625C; cursor: not-allowed; } .horarios input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 3px; }
+    .confirmado { grid-column: 1 / -1; background: #DDF1E4; color: #0B3A26; padding: 16px; font-weight: 600; border-radius: 10px; }
+
+    .chegar { padding: clamp(56px, 8vw, 112px) 0; } .chegar h2 { max-width: 15ch; }
+    .chegar ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 48px; margin-top: 36px; font-size: 1.1rem; } .chegar strong { display: block; color: var(--tinta); }
+    .rodape { border-top: 1px solid var(--linha); padding: 24px 0 32px; font-size: .95rem; color: var(--texto-2); } .rodape .larg { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+    .tela-cheia { position: fixed; inset: 0; z-index: 60; background: rgba(24,12,8,.94); display: none; place-items: center; padding: 64px 16px; color: #fff; } .tela-cheia.aberta { display: grid; }
+    .tela-cheia img { max-height: 76vh; width: auto; margin: 0 auto; } .tela-cheia p { text-align: center; margin-top: 12px; }
+    .tela-cheia button { position: absolute; width: 52px; height: 52px; border: 0; border-radius: 50%; background: #fff; color: var(--texto); font-size: 1.5rem; } .tela-cheia :focus-visible, .salao :focus-visible { outline-color: var(--mostarda); }
+    .tc-ant { left: 16px; top: 50%; } .tc-prox { right: 16px; top: 50%; } .tc-fechar { right: 16px; top: 16px; }
+
+    @media (max-width: 800px) {
+      .mesa { min-height: calc(100svh - 104px); }
+      .dias { flex-direction: column; height: auto; } .dia { flex: none; height: 68px; transition: height .5s cubic-bezier(.2,.8,.2,1); } .dia[aria-expanded="true"] { height: 340px; } .dia[aria-expanded="false"]::after { inset: 0; background: rgba(25,8,4,.35); }
+      .dia-nome { font-size: 1.3rem; }
+      #partes { grid-template-columns: minmax(0, 1fr); } .galeria { grid-template-columns: 1fr 1fr; } .galeria button:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+      .chegar ul { grid-template-columns: 1fr; } .barra nav a:not(.btn) { display: none; }
+    }
+    @media (max-width: 560px) { #form-reserva { grid-template-columns: minmax(0, 1fr); } .papel, .folha { padding: 9px; } .barra nav a.btn { padding: 0 18px; } }
+  </style>
+</head>
+<body>
+  <div class="faixa-exemplo">
+    <span>Este é um <strong>exemplo de site</strong> criado por <strong>Franceschett<span class="fx-toggle" aria-hidden="true"></span></strong></span>
+    <a href="../index.html#exemplos" class="fx-voltar">Voltar ao portfólio</a>
+    <a href="../index.html#monte">Quero um site assim</a>
+  </div>
+  <header class="mesa" id="inicio">
+    <img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=2400&q=80&auto=format&fit=crop" alt="Mesa de madeira cheia de pratos vista de cima, com pessoas se servindo" fetchpriority="high">
+    <div class="papel"><div class="papel-borda">
+      <p class="nome">Cantina Prosa</p>
+      <h1>Galeto, massa caseira e conversa boa.</h1>
+      <p class="lead">Comida da serra gaúcha desde 1998, em porções para dividir.</p>
+      <p class="estado" id="estado" data-aberto="false"><i aria-hidden="true"></i><span id="estado-texto">Verificando horário…</span></p>
+      <div class="acoes"><a class="btn" href="#reserva">Reservar mesa</a><a class="btn claro" href="#cardapio">Ver cardápio</a></div>
+    </div></div>
+  </header>
+
+  <div class="barra"><div class="larg">
+    <a class="marca" href="#inicio">Cantina Prosa</a>
+    <nav aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#ambiente">Salão</a><a href="#chegar">Como chegar</a><a class="btn" href="#reserva">Reservar mesa</a></nav>
+  </div></div>
+
+  <main>
+    <section class="semana-sec larg" aria-labelledby="t-dia">
+      <h2 id="t-dia">Cada dia tem seu prato</h2>
+      <p>No almoço, com salada e sobremesa da casa, por R$ 39 por pessoa.</p>
+      <div class="dias" id="dias"></div>
+    </section>
+
+    <section class="cardapio" id="cardapio" aria-labelledby="t-cardapio">
+      <div class="folha"><div>
+        <h2 id="t-cardapio">Cardápio</h2><p class="aviso">Toque na foto para ver o prato de perto.</p>
+        <div id="partes"></div>
+      </div></div>
+    </section>
+
+    <section id="ambiente" aria-labelledby="t-ambiente">
+      <div class="salao">
+        <img src="https://images.unsplash.com/photo-1788529933261-06dda639e214?w=2200&q=80&auto=format&fit=crop" alt="Mesa comprida de madeira posta para oito pessoas" loading="lazy">
+        <div class="larg"><h2 id="t-ambiente">Tem lugar para a família toda</h2><p>Mesas compridas de madeira, cozinha à vista e cadeira para as crianças.</p></div>
+      </div>
+      <div class="galeria" id="galeria"></div>
+    </section>
+
+    <section class="mesa reservar" id="reserva" aria-labelledby="t-reserva">
+      <img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=2000&q=80&auto=format&fit=crop" alt="" loading="lazy">
+      <div class="papel"><div class="papel-borda">
+        <h2 id="t-reserva">Reservar mesa</h2>
+        <div class="turnos"><p><strong>Almoço</strong>Terça a domingo, 11h30 às 14h30</p><p><strong>Jantar</strong>Terça a sábado, 19h às 23h</p></div>
+        <form id="form-reserva" novalidate>
+          <label>Data<input type="date" id="data" required aria-describedby="erro-data"><span class="erro" id="erro-data"></span></label>
+          <label>Pessoas<select id="pessoas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label>
+          <fieldset class="inteiro">
+            <legend>Horário</legend>
+            <div class="horarios" id="horarios"><p>Escolha a data para ver os horários livres.</p></div>
+            <span class="erro" id="erro-hora"></span>
+          </fieldset>
+          <label>Seu nome<input id="nome" autocomplete="name" required aria-describedby="erro-nome"><span class="erro" id="erro-nome"></span></label>
+          <label>WhatsApp<input id="whats" inputmode="tel" autocomplete="tel" placeholder="(54) 99999-9999" required aria-describedby="erro-whats"><span class="erro" id="erro-whats"></span></label>
+          <button class="btn inteiro" type="submit">Reservar mesa</button>
+          <p class="confirmado" id="confirmado" role="status" hidden></p>
+        </form>
+      </div></div>
+    </section>
+
+    <section class="chegar larg" id="chegar" aria-labelledby="t-chegar">
+      <h2 id="t-chegar">Rua das Parreiras, 120, no Centro</h2>
+      <ul><li><strong>Estacionamento</strong>Vagas próprias ao lado do salão</li><li><strong>Acesso</strong>Entrada sem degraus</li><li><strong>Segunda-feira</strong>Fechado para descanso da equipe</li></ul>
+    </section>
+  </main>
+
+  <footer class="rodape"><div class="larg"><span>Cantina Prosa, restaurante e endereço fictícios para demonstração. Fotos: Unsplash.</span><span>Site de exemplo feito por Franceschetto.</span></div></footer>
+
+  <div class="tela-cheia" id="tela-cheia" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <figure><img id="tc-img" src="" alt=""><p id="tc-legenda"></p></figure>
+    <button class="tc-ant" type="button" aria-label="Foto anterior">‹</button>
+    <button class="tc-prox" type="button" aria-label="Próxima foto">›</button>
+    <button class="tc-fechar" type="button" aria-label="Fechar foto">×</button>
+  </div>
+
+  <script src="faixa-exemplo.js?v=4"></script>
+  <script>
+    const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+
+    /* ---------- Aberto agora? (horário de Brasília) ---------- */
+    const TURNOS = { 0: [[690, 870]], 1: [], 2: [[690, 870], [1140, 1380]], 3: [[690, 870], [1140, 1380]], 4: [[690, 870], [1140, 1380]], 5: [[690, 870], [1140, 1380]], 6: [[690, 870], [1140, 1380]] };
+    const hm = (m) => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, "0") : ""}`;
+    function atualizarEstado() {
+      const agora = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+      const min = agora.getHours() * 60 + agora.getMinutes();
+      const turnos = TURNOS[agora.getDay()];
+      const atual = turnos.find(([a, f]) => min >= a && min < f);
+      const proximo = turnos.find(([a]) => min < a);
+      document.getElementById("estado").dataset.aberto = String(!!atual);
+      document.getElementById("estado-texto").textContent = atual ? `Aberto agora, fecha às ${hm(atual[1])}` : proximo ? `Fechado agora, abre hoje às ${hm(proximo[0])}` : "Fechado agora";
+    }
+    atualizarEstado(); setInterval(atualizarEstado, 60000);
+
+    /* ---------- Cardápio ---------- */
+    const CARDAPIO = {
+      "Entradas": [
+        ["Sopa de moranga", 28, "Cremosa, com sementes tostadas e pão da casa.", "1679949479680-c65ef800b48b"],
+        ["Tábua colonial", 49, "Salame, copa, queijo e pão caseiro para dividir.", "1616631124348-c63521eb484c"],
+        ["Polenta frita", 24, "Porção crocante com queijo colonial ralado.", null],
+        ["Salada de radicci", 22, "Radicci com bacon, ovo cozido e molho de vinagre.", null],
+      ],
+      "Galeto e massas": [
+        ["Galeto al primo canto", 89, "Galeto inteiro assado, com polenta, salada e massa. Serve duas pessoas.", "1598103442097-8b74394b95c6"],
+        ["Tortéi de moranga", 54, "Massa caseira recheada, na manteiga e ervas.", "1628885363743-fbf9c98d4196"],
+        ["Talharim com cogumelos", 52, "Massa fresca, cogumelos salteados e espinafre.", "1473093226795-af9932fe5856"],
+        ["Capeletti ao molho branco", 52, "Recheio de frango e queijo, molho cremoso.", "1676832661871-994153cf2d93"],
+      ],
+      "Sobremesas": [
+        ["Pudim da nonna", 17, "Calda de caramelo, sem furinhos.", "1702728109878-c61a98d80491"],
+        ["Sagu de vinho", 16, "Com creme de baunilha por cima.", null],
+        ["Cuca de uva", 18, "Fatia morna com farofa crocante.", null],
+      ],
+      "Bebidas": [
+        ["Vinho colonial da casa", 45, "Garrafa de 750 ml, tinto suave ou seco.", "1705917892974-d44cdf98ff99"],
+        ["Suco de uva integral", 12, "Jarra de 500 ml, de produtor da serra.", null],
+        ["Refrigerante", 8, "Lata de 350 ml.", null],
+      ],
+    };
+    const PRATOS = Object.values(CARDAPIO).flat().filter((p) => p[3]).map((p) => [p[3], p[0]]);
+    const partes = document.getElementById("partes");
+    partes.innerHTML = Object.entries(CARDAPIO).map(([cat, itens]) => `<div class="parte"><h3>${cat}</h3><ul>${itens.map(([n, v, d, img]) =>
+      `<li class="item${img ? " tem-foto" : ""}"><div><div class="item-linha"><span>${n}</span><span class="valor">R$ ${v}</span></div><p>${d}</p></div>${img ? `<button type="button" data-prato="${PRATOS.findIndex((p) => p[0] === img)}" aria-label="Ampliar foto: ${n}"><img src="${foto(img, 200)}&h=200" alt="" loading="lazy"></button>` : ""}</li>`).join("")}</ul></div>`).join("");
+    partes.addEventListener("click", (e) => { const b = e.target.closest("[data-prato]"); if (b) { album = PRATOS; abrirFoto(Number(b.dataset.prato), b); } });
+
+    /* ---------- Prato do dia: o de hoje ou, na segunda, o de amanhã ---------- */
+    const SEMANA = [[2, "Terça", "Sopa de moranga com grostoli", "1679949479680-c65ef800b48b"], [3, "Quarta", "Talharim com cogumelos", "1473093226795-af9932fe5856"], [4, "Quinta", "Tortéi de moranga na manteiga", "1628885363743-fbf9c98d4196"], [5, "Sexta", "Capeletti ao molho branco", "1676832661871-994153cf2d93"], [6, "Sábado", "Galeto com polenta", "1598103442097-8b74394b95c6"], [0, "Domingo", "Galeto e massa da nonna", "1547573854-74d2a71d0826"]];
+    const diaHoje = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" })).getDay();
+    const doDia = SEMANA.find(([n]) => n === (diaHoje === 1 ? 2 : diaHoje));
+    const rotulo = diaHoje === 1 ? "Amanhã" : "Hoje";
+    const dias = document.getElementById("dias");
+    dias.innerHTML = SEMANA.map((d) => `<button type="button" class="dia" aria-expanded="${d === doDia}"><img src="${foto(d[3], 1100)}" alt=""><span class="dia-texto"><span class="dia-nome">${d === doDia ? rotulo : d[1]}</span><span class="dia-prato">${d[2]}</span></span></button>`).join("");
+    dias.addEventListener("click", (e) => { const b = e.target.closest(".dia"); if (b) dias.querySelectorAll(".dia").forEach((d) => d.setAttribute("aria-expanded", String(d === b))); });
+
+    /* ---------- Galeria com tela cheia ---------- */
+    const FOTOS = [
+      ["1722587592115-cfedd6b84b56", "Cozinheiro de avental preparando um prato"],
+      ["1447279506476-3faec8071eee", "Massa fresca saindo da máquina"],
+      ["1705917892974-d44cdf98ff99", "Taça de vinho tinto sobre a mesa"],
+    ];
+    const galeria = document.getElementById("galeria");
+    galeria.innerHTML = FOTOS.map(([id, alt], i) => `<button type="button" data-i="${i}" aria-label="Ampliar foto: ${alt}"><img src="${foto(id, 1000)}" alt="" loading="lazy"></button>`).join("");
+    const tc = document.getElementById("tela-cheia");
+    let fotoAtual = 0, gatilhoFoto = null, album = FOTOS;
+    function mostrar(i) {
+      fotoAtual = (i + album.length) % album.length;
+      const [id, alt] = album[fotoAtual];
+      document.getElementById("tc-img").src = foto(id, 1600);
+      document.getElementById("tc-img").alt = alt;
+      document.getElementById("tc-legenda").textContent = `${alt} (${fotoAtual + 1} de ${album.length})`;
+    }
+    function abrirFoto(i, origem) { gatilhoFoto = origem; mostrar(i); tc.classList.add("aberta"); document.body.style.overflow = "hidden"; tc.querySelector(".tc-fechar").focus(); }
+    function fecharFoto() { tc.classList.remove("aberta"); document.body.style.overflow = ""; if (gatilhoFoto) gatilhoFoto.focus(); }
+    galeria.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { album = FOTOS; abrirFoto(Number(b.dataset.i), b); } });
+    tc.querySelector(".tc-fechar").addEventListener("click", fecharFoto);
+    tc.querySelector(".tc-ant").addEventListener("click", () => mostrar(fotoAtual - 1));
+    tc.querySelector(".tc-prox").addEventListener("click", () => mostrar(fotoAtual + 1));
+    tc.addEventListener("click", (e) => { if (e.target === tc) fecharFoto(); });
+    document.addEventListener("keydown", (e) => {
+      if (!tc.classList.contains("aberta")) return;
+      if (e.key === "Escape") fecharFoto();
+      if (e.key === "ArrowLeft") mostrar(fotoAtual - 1);
+      if (e.key === "ArrowRight") mostrar(fotoAtual + 1);
+      if (e.key === "Tab") {
+        const f = [...tc.querySelectorAll("button")];
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+
+    /* ---------- Reserva com horários livres ---------- */
+    const hoje = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
+    const hojeISO = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}-${String(hoje.getDate()).padStart(2, "0")}`;
+    const campoData = document.getElementById("data");
+    campoData.min = hojeISO;
+    const SLOTS_ALMOCO = ["11h30", "12h00", "12h30", "13h00", "13h30"];
+    const SLOTS_JANTAR = ["19h00", "19h30", "20h00", "20h30", "21h00", "21h30"];
+
+    function lotado(dataISO, slot) {
+      // Simulação estável: alguns horários aparecem como lotados conforme a data
+      let h = 0; for (const c of dataISO + slot) h = (h * 31 + c.charCodeAt(0)) % 997;
+      return h % 4 === 0;
+    }
+    function desenharHorarios() {
+      const box = document.getElementById("horarios");
+      const v = campoData.value;
+      if (!v || erroData(v)) { box.innerHTML = '<p>Escolha a data para ver os horários livres.</p>'; return; }
+      const dia = new Date(v + "T12:00:00").getDay();
+      const slots = [...SLOTS_ALMOCO, ...(dia !== 0 ? SLOTS_JANTAR : [])];
+      box.innerHTML = slots.map((s) => {
+        const cheio = lotado(v, s);
+        return `<label><input type="radio" name="hora" value="${s}" ${cheio ? "disabled" : ""}><span>${s}${cheio ? "<small>lotado</small>" : ""}</span></label>`;
+      }).join("");
+      document.getElementById("erro-hora").textContent = "";
+    }
+    function erroData(v) {
+      if (!v) return "Escolha a data da reserva.";
+      if (v < hojeISO) return "Escolha hoje ou uma data futura.";
+      if (new Date(v + "T12:00:00").getDay() === 1) return "Às segundas estamos fechados. Escolha outro dia.";
+      return "";
+    }
+    const regras = {
+      data: erroData,
+      nome: (v) => (v.trim().length >= 2 ? "" : "Escreva seu nome."),
+      whats: (v) => (v.replace(/\D/g, "").length >= 10 ? "" : "Use DDD e número, ex.: (54) 99999-9999."),
+    };
+    function conferir(id) {
+      const c = document.getElementById(id), msg = regras[id](c.value);
+      document.getElementById("erro-" + id).textContent = msg;
+      c.setAttribute("aria-invalid", String(!!msg));
+      return msg;
+    }
+    Object.keys(regras).forEach((id) => {
+      const c = document.getElementById(id);
+      c.addEventListener("blur", () => conferir(id));
+      c.addEventListener("input", () => { document.getElementById("erro-" + id).textContent = ""; c.removeAttribute("aria-invalid"); });
+    });
+    campoData.addEventListener("change", () => { conferir("data"); desenharHorarios(); });
+    document.getElementById("horarios").addEventListener("change", () => { document.getElementById("erro-hora").textContent = ""; });
+
+    document.getElementById("form-reserva").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const erros = Object.keys(regras).filter(conferir);
+      const hora = document.querySelector('input[name="hora"]:checked');
+      if (!erros.includes("data") && !hora) document.getElementById("erro-hora").textContent = "Escolha um dos horários livres.";
+      if (erros.length) { document.getElementById(erros[0]).focus(); return; }
+      if (!hora) { const livre = document.querySelector('input[name="hora"]:not(:disabled)'); if (livre) livre.focus(); return; }
+      const data = new Date(campoData.value + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+      const ok = document.getElementById("confirmado");
+      ok.textContent = `Mesa reservada para ${document.getElementById("pessoas").value} ${document.getElementById("pessoas").value === "1" ? "pessoa" : "pessoas"}, ${data}, às ${hora.value}. Num site real, a confirmação chegaria no seu WhatsApp.`;
+      ok.hidden = false;
+      hora.disabled = true; hora.checked = false;
+      hora.nextElementSibling.innerHTML = `${hora.value}<small>sua reserva</small>`;
+    });
+  
+  </script>
+</body>
+</html>

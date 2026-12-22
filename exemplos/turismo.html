@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumo Sul Viagens | Exemplo de site de turismo</title>
+  <meta name="description" content="Exemplo de site para agência de turismo com mapa de destinos e roteiros, criado por Franceschetto.">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base-exemplo.css?v=1">
+  <link rel="stylesheet" href="faixa-exemplo.css?v=5">
+  <style>
+    :root { --tinta: #10303A; --tinta-2: #45616A; --mar: #9FD6E3; --terra: #E4EDD3; --sol: #FFC93C; --lago: #0E4C5A; --foco: #0E4C5A; --larg: 1360px; }
+    body { font-family: "Bricolage Grotesque", system-ui, sans-serif; color: var(--tinta); background: #fff; font-size: 1.0625rem; }
+    h1, h2, h3, .logo { font-weight: 700; line-height: 1.04; letter-spacing: -.015em; }
+    h2 { font-size: clamp(2.2rem, 4.8vw, 4.2rem); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--sol); color: var(--tinta); font-weight: 700; text-decoration: none; }
+    .btn:hover { background: #FFB800; }
+
+    .hero { position: relative; min-height: min(860px, 92vh); display: flex; flex-direction: column; color: #fff; isolation: isolate; }
+    .hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(8,34,40,.62), rgba(8,34,40,.12) 32%, rgba(8,34,40,.8)); }
+    .topo { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding: 24px 0; }
+    .logo { font-size: 1.6rem; color: inherit; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+    .logo svg { width: 36px; }
+    .topo nav { display: flex; gap: 24px; }
+    .topo nav a { color: inherit; font-weight: 600; text-decoration: none; padding: 10px 0; }
+    .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .hero-fim { margin-top: auto; }
+    .hero h1 { padding-top: 80px; font-size: clamp(3.3rem, 10.4vw, 9.6rem); line-height: .9; letter-spacing: -.02em; }
+    .hero-base { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px 48px; align-items: end; padding: 32px 0 40px; }
+    .hero-base > p { font-size: 1.2rem; max-width: 36ch; }
+    .busca { background: #fff; color: var(--tinta); border-radius: 28px; padding: 16px; display: grid; grid-template-columns: 1.3fr 1fr 1.1fr auto; gap: 12px; align-items: end; }
+    .busca label, .rotulo { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 4px; }
+    .busca select { width: 100%; min-height: 48px; border: 0; background: #EDF4F5; border-radius: 14px; padding: 0 12px; }
+    .contador { display: flex; align-items: center; justify-content: space-between; background: #EDF4F5; border-radius: 14px; min-height: 48px; }
+    .contador button { width: 44px; height: 48px; border: 0; background: none; font-size: 1.4rem; font-weight: 700; }
+    .contador output { font-weight: 700; }
+
+    .rota { background: var(--mar); padding: clamp(56px, 7vw, 104px) 0 0; overflow: hidden; }
+    .rota .cabeca { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px 64px; align-items: end; }
+    .painel { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 0 48px; margin-top: 24px; }
+    .carta { position: relative; aspect-ratio: 1000 / 680; align-self: end; }
+    .carta svg { width: 100%; height: 100%; overflow: visible; }
+    .carta .linha { fill: none; stroke: var(--lago); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+    .carta .linha.ativa { opacity: 1; animation: viajar 1.1s cubic-bezier(.3,.6,.2,1) forwards; }
+    @keyframes viajar { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .carta .linha.ativa { stroke-dashoffset: 0; } }
+    .pino { position: absolute; transform: translate(-22px, -50%); display: flex; align-items: center; gap: 2px; min-height: 44px; border: 0; background: none; padding: 0; font-weight: 700; white-space: nowrap; }
+    .pino i { width: 44px; height: 44px; display: grid; place-items: center; }
+    .pino i::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 5px solid var(--lago); transition: transform .2s; }
+    .pino[aria-pressed="true"] i::before { background: var(--sol); transform: scale(1.5); }
+    .pino.esq { flex-direction: row-reverse; transform: translate(calc(-100% + 22px), -50%); }
+    .pino[data-fora="true"] { opacity: .35; }
+    .partida { position: absolute; font-weight: 700; transform: translate(-30%, -190%); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; position: relative; z-index: 1; }
+    .chips button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--lago); background: none; font-weight: 600; }
+    .chips button[aria-pressed="true"] { background: var(--lago); color: #fff; }
+
+    .viagem { align-self: end; position: relative; z-index: 1; background: #fff; border-radius: 28px 28px 0 0; overflow: hidden; }
+    .viagem img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+    .viagem div { padding: 24px 28px 28px; }
+    .viagem h3 { font-size: 2rem; }
+    .viagem p { margin-top: 8px; color: var(--tinta-2); }
+    .viagem strong { display: block; margin-top: 14px; font-size: 1.5rem; }
+    .viagem strong small { font-size: 1rem; font-weight: 500; }
+
+    .diario { background: var(--lago); color: #fff; padding: clamp(48px, 6vw, 88px) 0; }
+    .diario :focus-visible { outline-color: var(--sol); }
+    .diario h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+    .dias { margin-top: 32px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); overflow-x: auto; padding-top: 12px; }
+    .dias li { border-top: 4px solid var(--sol); padding: 24px 28px 16px 0; position: relative; }
+    .dias li::before { content: ""; position: absolute; top: -12px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--sol); }
+    .dias b { font-size: 1rem; font-weight: 500; }
+    .dias h3 { font-size: 1.5rem; margin: 4px 0 10px; line-height: 1.1; }
+    .fecho { margin-top: 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px 64px; align-items: end; }
+    .fecho h3 { font-size: 1.3rem; }
+    .inclui { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin-top: 16px; }
+    .inclui li { padding-left: 28px; position: relative; }
+    .inclui li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 14px; height: 7px; border: solid var(--sol); border-width: 0 0 3px 3px; transform: rotate(-45deg); }
+    .conta { display: grid; gap: 16px; }
+    .conta .linha-c { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .conta .contador { background: #fff; color: var(--tinta); width: 150px; }
+    .conta .total { font-size: 2.6rem; font-weight: 700; letter-spacing: -.02em; }
+
+    .saidas { padding: clamp(56px, 8vw, 120px) 0; }
+    .saidas .cabeca { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px 64px; align-items: end; }
+    .saidas ul { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 20px; }
+    .saidas li { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; align-content: start; }
+    .saida-foto { grid-column: 1 / -1; position: relative; margin-bottom: 12px; } .saida-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; }
+    .saidas b { position: absolute; left: 14px; top: 14px; background: #fff; border-radius: 14px; padding: 10px 14px; text-align: center; font-size: 1.8rem; font-weight: 700; line-height: 1; } .saidas b small { display: block; font-size: .95rem; font-weight: 600; margin-top: 3px; }
+    .saidas h3 { font-size: 1.45rem; } .saidas li > span { grid-column: 1; color: var(--tinta-2); } .saidas li > button { grid-column: 2; grid-row: 2 / span 2; } .saidas .poucas { color: #A3340B; font-weight: 600; }
+    .saidas button { min-height: 44px; border: 2px solid var(--lago); background: none; border-radius: 999px; padding: 0 20px; font-weight: 700; }
+    .saidas button:hover { background: var(--lago); color: #fff; }
+
+    .porque { display: grid; grid-template-columns: 1fr 1fr; background: var(--terra); }
+    .porque img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+    .porque > div { padding: clamp(40px, 7vw, 112px) clamp(16px, 5vw, 80px); }
+    .porque h2 { font-size: clamp(2.2rem, 4.4vw, 4rem); }
+    .porque li { margin-top: 24px; } .porque strong { display: block; font-size: 1.25rem; }
+
+    .contato { padding: clamp(56px, 8vw, 120px) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 80px; }
+    .contato > div p { margin-top: 20px; font-size: 1.15rem; max-width: 40ch; }
+    .roteiro { display: grid; gap: 20px; }
+    .roteiro label { display: grid; gap: 8px; font-weight: 600; }
+    .roteiro input, .roteiro textarea { width: 100%; min-height: 56px; border: 2px solid #7D959C; border-radius: 16px; padding: 14px 16px; font-weight: 400; background: #fff; }
+    .roteiro textarea { min-height: 110px; }
+    [aria-invalid="true"] { border-color: #B3261E !important; }
+    .rodape { background: var(--lago); color: #fff; padding: 32px 0; }
+    .rodape .larg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+
+    @media (max-width: 960px) {
+      .hero-base, .rota .cabeca, .painel, .fecho, .porque, .contato { grid-template-columns: minmax(0, 1fr); }
+      .busca { grid-template-columns: 1fr 1fr; } .busca .btn { grid-column: 1 / -1; } .busca .campo:first-child { grid-column: 1 / -1; }
+      .painel { gap: 24px; } .saidas ul { grid-template-columns: 1fr 1fr; } .viagem img { aspect-ratio: 16 / 9; }
+    }
+    @media (max-width: 700px) {
+      .pino span, .carta svg text { display: none; } .partida { font-size: .9rem; transform: translate(-20%, -170%); }
+      .pino[aria-pressed="true"] { z-index: 2; }
+      .saidas ul, .saidas .cabeca { grid-template-columns: minmax(0, 1fr); }
+      .dias { grid-auto-flow: row; padding-left: 12px; } .dias li { border-top: 0; border-left: 4px solid var(--sol); padding: 0 0 28px 28px; } .dias li::before { left: -12px; top: 0; }
+      .topo nav { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="faixa-exemplo">
+    <span>Este é um <strong>exemplo de site</strong> criado por <strong>Franceschett<span class="fx-toggle" aria-hidden="true"></span></strong></span>
+    <a href="../index.html#exemplos" class="fx-voltar">Voltar ao portfólio</a>
+    <a href="../index.html#monte">Quero um site assim</a>
+  </div>
+  <header class="hero">
+    <img class="hero-foto" src="https://images.unsplash.com/photo-1605045628990-00e3784b68b7?w=2400&q=80&auto=format&fit=crop" alt="" fetchpriority="high">
+    <div class="topo larg">
+      <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#FFC93C"/><path d="M4 23 L12 11 L17 18 L21 13 L28 23Z" fill="#0E4C5A"/></svg>Rumo Sul</a>
+      <nav aria-label="Principal"><a href="#rota">Destinos</a><a href="#saidas">Saídas</a><a href="#contato">Contato</a></nav>
+    </div>
+    <div class="larg hero-fim">
+      <h1>O Sul começa aqui</h1>
+      <div class="hero-base">
+        <p>Serra, cânions e praias com transporte, hotel e passeios já organizados, saindo de Passo Fundo.</p>
+        <form class="busca" id="busca" aria-label="Buscar viagem">
+          <div class="campo"><label for="tipo">Que tipo de viagem?</label><select id="tipo"><option value="todos">Todos os destinos</option><option value="serra">Serra e cânions</option><option value="praia">Praia</option></select></div>
+          <div class="campo"><label for="mes">Quando?</label><select id="mes"><option>Janeiro</option><option>Fevereiro</option><option>Março</option><option>Abril</option><option>Maio</option><option>Junho</option><option selected>Julho</option><option>Agosto</option><option>Setembro</option><option>Outubro</option><option>Novembro</option><option>Dezembro</option></select></div>
+          <div class="campo"><span class="rotulo" id="rp1">Pessoas</span><div class="contador" role="group" aria-labelledby="rp1"><button type="button" data-passo="-1" aria-label="Diminuir pessoas">−</button><output class="pessoas" aria-live="polite">2</output><button type="button" data-passo="1" aria-label="Aumentar pessoas">+</button></div></div>
+          <button class="btn" type="submit">Ver no mapa</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="rota" id="rota" aria-labelledby="t-rota">
+      <div class="larg">
+        <div class="cabeca">
+          <h2 id="t-rota">Escolha no mapa para onde vamos</h2>
+          <p>Toque num destino para ver o caminho, o roteiro de cada dia e o preço para o seu grupo.</p>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Destinos"></div>
+        <div class="painel">
+          <div class="carta" id="carta">
+            <svg viewBox="0 0 1000 680" aria-hidden="true">
+              <path d="M-900 -40H880C868 40 886 80 874 130C866 190 884 230 876 272C868 310 846 330 820 356C780 396 752 420 720 452C692 484 676 506 660 531C630 576 606 624 572 720H-900Z" fill="#E4EDD3"/>
+              <path d="M898 92c14 10 18 44 12 74-4 18-14 24-18 8-6-26-8-68 6-82Z" fill="#E4EDD3"/>
+              <path d="M-900 40C0 60 120 96 250 128S430 250 540 292S610 420 660 531" fill="none" stroke="#9DB385" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/>
+              <g fill="#0E4C5A" opacity=".6" font-family="Bricolage Grotesque, sans-serif" font-size="22" font-weight="600"><text x="60" y="620">Rio Grande do Sul</text><text x="480" y="110">Santa Catarina</text></g>
+              <g id="linhas"></g>
+              <circle cx="118" cy="285" r="13" fill="#10303A"/>
+            </svg>
+            <span class="partida" style="left:11.8%;top:41.9%">Passo Fundo</span>
+          </div>
+          <article class="viagem" aria-live="polite">
+            <img id="v-foto" src="https://images.unsplash.com/photo-1628682711021-e1c1666ec089?w=900&q=80&auto=format&fit=crop" alt="">
+            <div><h3 id="v-nome"></h3><p id="v-resumo"></p><strong id="v-preco"></strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="diario" id="diario" aria-labelledby="t-diario">
+      <div class="larg">
+        <h2 id="t-diario">Dia a dia</h2>
+        <ol class="dias" id="v-dias" tabindex="0" aria-label="Roteiro dia a dia"></ol>
+        <div class="fecho">
+          <div><h3>Já está no preço</h3><ul class="inclui" id="v-inclui"></ul></div>
+          <div class="conta">
+            <div class="linha-c"><span id="rp2">Pessoas</span><div class="contador" role="group" aria-labelledby="rp2"><button type="button" data-passo="-1" aria-label="Diminuir pessoas">−</button><output class="pessoas" aria-live="polite">2</output><button type="button" data-passo="1" aria-label="Aumentar pessoas">+</button></div></div>
+            <div class="linha-c"><span>Total da viagem</span><span class="total" id="v-total"></span></div>
+            <button class="btn" type="button" id="v-reservar">Quero esta viagem</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="saidas larg" id="saidas" aria-labelledby="t-saidas">
+      <div class="cabeca"><h2 id="t-saidas">Próximas saídas</h2><p>Toda sexta um grupo novo. Escolha a data e garanta o lugar na van.</p></div>
+      <ul id="lista-saidas"></ul>
+    </section>
+
+    <section class="porque" aria-labelledby="t-porque">
+      <img src="https://images.unsplash.com/photo-1691582583603-409757653634?w=1400&q=80&auto=format&fit=crop" alt="Grupo de viajantes com mochilas caminhando entre colinas" loading="lazy">
+      <div>
+        <h2 id="t-porque">Você aproveita, a gente resolve</h2>
+        <ul>
+          <li><strong>Saída da sua cidade</strong>Van ou ônibus executivo saindo de Passo Fundo e região.</li>
+          <li><strong>Guia junto com o grupo</strong>Alguém da equipe acompanha a viagem do começo ao fim.</li>
+          <li><strong>Parcelamento sem juros</strong>Em até 10 vezes no cartão ou entrada mais boletos.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contato larg" id="contato" aria-labelledby="t-contato">
+      <div><h2 id="t-contato">Monte seu roteiro</h2><p>Conte para onde quer ir e quantas pessoas vão. A proposta chega pronta em até um dia útil.</p></div>
+      <form class="roteiro" id="form-roteiro" novalidate>
+        <label>Seu nome<input id="nome" autocomplete="name" required aria-describedby="erro-nome"><span class="erro" id="erro-nome"></span></label>
+        <label>WhatsApp<input id="whats" inputmode="tel" autocomplete="tel" required placeholder="(54) 99999-9999" aria-describedby="erro-whats"><span class="erro" id="erro-whats"></span></label>
+        <label>Destino e datas<textarea id="desejo" placeholder="Ex.: Gramado, 2 pessoas, julho"></textarea></label>
+        <button class="btn" type="submit">Pedir roteiro</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape"><div class="larg"><span>Rumo Sul Viagens, agência fictícia para demonstração. Mapa ilustrativo. Fotos: Unsplash.</span><span>Site de exemplo feito por Franceschetto.</span></div></footer>
+
+  <script src="faixa-exemplo.js?v=4"></script>
+  <script>
+    const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+    const DESTINOS = [
+      { nome: "Gramado e Canela", tipo: "serra", dias: 4, preco: 1890, img: "1628682711021-e1c1666ec089", alt: "Catedral de Pedra em Canela",
+        resumo: "Lago Negro, Catedral de Pedra e jantar típico",
+        roteiro: [["Chegada a Gramado", "Check-in e passeio pela Rua Coberta à noite."], ["Canela", "Catedral de Pedra e Parque do Caracol."], ["Gramado", "Lago Negro, Mini Mundo e jantar de fondue."], ["Retorno", "Manhã livre para compras e volta à tarde."]],
+        inclui: ["Transporte ida e volta", "3 noites de hotel", "Café da manhã", "Jantar de fondue", "Guia acompanhante", "Seguro viagem"] },
+      { nome: "Cânions de Cambará do Sul", tipo: "serra", dias: 3, preco: 1240, img: "1689701185292-384cef9c9b44", alt: "Vale verde entre paredões de pedra",
+        resumo: "Itaimbezinho, Fortaleza e trilha guiada",
+        roteiro: [["Chegada", "Pousada no campo e jantar campeiro."], ["Itaimbezinho", "Trilhas do Vértice e do Cotovelo com guia."], ["Fortaleza e retorno", "Mirante do cânion Fortaleza e volta à tarde."]],
+        inclui: ["Transporte ida e volta", "2 noites de pousada", "Café da manhã", "Guia de trilha", "Ingressos dos parques", "Seguro viagem"] },
+      { nome: "Vinícolas de Bento Gonçalves", tipo: "serra", dias: 3, preco: 1390, img: "1742320090977-2803b26cb2bb", alt: "Colinas com plantações sob céu azul",
+        resumo: "Vale dos Vinhedos e passeio de trem",
+        roteiro: [["Vale dos Vinhedos", "Visita e degustação em duas vinícolas."], ["Passeio de trem", "Trem histórico entre Bento e Carlos Barbosa."], ["Caminhos de Pedra", "Casas de imigrantes italianos e retorno."]],
+        inclui: ["Transporte ida e volta", "2 noites de hotel", "Café da manhã", "Degustações", "Bilhete do trem", "Seguro viagem"] },
+      { nome: "Florianópolis", tipo: "praia", dias: 5, preco: 2150, img: "1778332642782-90c3fcf235b0", alt: "Cidade costeira com praia, barcos e ilha",
+        resumo: "Lagoa da Conceição e praias do norte da ilha",
+        roteiro: [["Chegada", "Check-in e pôr do sol no Santo Antônio de Lisboa."], ["Norte da ilha", "Jurerê, Canasvieiras e Daniela."], ["Lagoa da Conceição", "Passeio de barco e dunas."], ["Sul da ilha", "Ribeirão da Ilha e almoço de ostras."], ["Retorno", "Manhã livre e volta à tarde."]],
+        inclui: ["Transporte ida e volta", "4 noites de hotel", "Café da manhã", "Passeio de barco", "Guia acompanhante", "Seguro viagem"] },
+      { nome: "Praia do Rosa", tipo: "praia", dias: 4, preco: 1980, img: "1687783313981-8a016dc28ed4", alt: "Praia com ondas e morro verde ao fundo",
+        resumo: "Pousada pé na areia e observação de baleias",
+        roteiro: [["Chegada", "Pousada a poucos passos da praia."], ["Praia do Rosa", "Dia livre e trilha até a Lagoa de Ibiraquera."], ["Baleias", "Saída para observação de baleias-francas (julho a novembro)."], ["Retorno", "Café da manhã e volta."]],
+        inclui: ["Transporte ida e volta", "3 noites de pousada", "Café da manhã", "Passeio das baleias", "Guia acompanhante", "Seguro viagem"] },
+      { nome: "Floripa de barco", tipo: "praia", dias: 2, preco: 790, img: "1705098966126-c3ca1dcbff49", alt: "Vista aérea de ilha com barco no mar",
+        resumo: "Fim de semana com passeio pelas ilhas",
+        roteiro: [["Saída cedo", "Chegada na hora do almoço e passeio de escuna pelas ilhas."], ["Centro histórico", "Mercado Público e retorno à tarde."]],
+        inclui: ["Transporte ida e volta", "1 noite de hotel", "Café da manhã", "Passeio de escuna", "Guia acompanhante", "Seguro viagem"] },
+    ];
+
+    const real = (n) => "R$ " + n.toLocaleString("pt-BR");
+    let pessoas = 2;
+    let atual = null;
+
+    // Posição de cada destino na carta (0 a 1000 por 0 a 680), na ordem da lista acima
+    const POS = [[426, 538], [572, 463], [296, 490], [904, 150], [872, 262], [946, 74]];
+    const CURVA = [[230, 470], [380, 330], [170, 420], [520, 60], [560, 200], [560, -30]];
+    const $ = (id) => document.getElementById(id);
+    $("linhas").innerHTML = POS.map(([x, y], i) => `<path class="linha" pathLength="100" d="M118 285Q${CURVA[i]} ${x} ${y}"/>`).join("");
+    DESTINOS.forEach((d, i) => {
+      const [x, y] = POS[i];
+      $("carta").insertAdjacentHTML("beforeend", `<button type="button" class="pino ${x > 700 || i === 2 ? "esq" : ""}" data-i="${i}" style="left:${x / 10}%;top:${y / 6.8}%" aria-label="${d.nome}"><i></i><span>${d.nome}</span></button>`);
+      $("chips").insertAdjacentHTML("beforeend", `<button type="button" data-i="${i}">${d.nome}</button>`);
+    });
+
+    function escolher(i) {
+      const d = DESTINOS[i]; atual = d;
+      document.querySelectorAll("[data-i]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.i) === i)));
+      document.querySelectorAll(".linha").forEach((l, k) => l.classList.toggle("ativa", k === i));
+      const src = foto(d.img, 900);
+      if ($("v-foto").src !== src) $("v-foto").src = src;
+      $("v-foto").alt = d.alt;
+      $("v-nome").textContent = d.nome; $("v-resumo").textContent = `${d.resumo}. ${d.dias} dias.`;
+      $("v-preco").innerHTML = `${real(d.preco)} <small>por pessoa</small>`;
+      $("t-diario").textContent = `${d.nome}, dia a dia`;
+      $("v-dias").innerHTML = d.roteiro.map(([t, s], n) => `<li><b>Dia ${n + 1}</b><h3>${t}</h3><p>${s}</p></li>`).join("");
+      $("v-inclui").innerHTML = d.inclui.map((x) => `<li>${x}</li>`).join("");
+      mudarPessoas(pessoas);
+    }
+    document.querySelector(".rota").addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (b) escolher(Number(b.dataset.i)); });
+
+    function mudarPessoas(n) {
+      pessoas = Math.min(12, Math.max(1, n));
+      document.querySelectorAll(".pessoas").forEach((o) => (o.textContent = pessoas));
+      $("v-total").textContent = real(atual.preco * pessoas);
+    }
+    document.querySelectorAll(".contador button").forEach((b) => b.addEventListener("click", () => mudarPessoas(pessoas + Number(b.dataset.passo))));
+
+    $("busca").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tipo = $("tipo").value;
+      const serve = (i) => tipo === "todos" || DESTINOS[i].tipo === tipo;
+      document.querySelectorAll(".pino").forEach((p) => (p.dataset.fora = String(!serve(Number(p.dataset.i)))));
+      document.querySelectorAll("#chips button").forEach((c) => (c.hidden = !serve(Number(c.dataset.i))));
+      escolher(DESTINOS.findIndex((_, i) => serve(i)));
+      $("rota").scrollIntoView();
+    });
+
+    /* ---------- Próximas saídas: as seis próximas sextas-feiras ---------- */
+    const sexta = new Date(); sexta.setHours(12, 0, 0, 0); sexta.setDate(sexta.getDate() + ((5 - sexta.getDay() + 7) % 7 || 7));
+    $("lista-saidas").innerHTML = [2, 3, 0, 1, 5, 4].map((i, n) => {
+      const d = new Date(sexta); d.setDate(d.getDate() + n * 7);
+      const vagas = [4, 11, 7, 2, 14, 9][n];
+      return `<li><div class="saida-foto"><img src="${foto(DESTINOS[i].img, 800)}" alt="${DESTINOS[i].alt}" loading="lazy"><b>${String(d.getDate()).padStart(2, "0")}<small>${d.toLocaleDateString("pt-BR", { month: "long" })}</small></b></div><h3>${DESTINOS[i].nome}</h3><span class="${vagas < 5 ? "poucas" : ""}">${DESTINOS[i].dias} dias, ${vagas < 5 ? "só " : ""}${vagas} vagas</span><button type="button" data-saida="${i}" data-quando="${d.toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}" aria-label="Pedir vaga para ${DESTINOS[i].nome}">Pedir vaga</button></li>`;
+    }).join("");
+
+    function pedir(quando) {
+      $("desejo").value = `${atual.nome}, ${pessoas} ${pessoas > 1 ? "pessoas" : "pessoa"}, ${quando}`;
+      $("contato").scrollIntoView(); $("nome").focus({ preventScroll: true });
+    }
+    $("lista-saidas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { escolher(Number(b.dataset.saida)); pedir(`saída em ${b.dataset.quando}`); } });
+    $("v-reservar").addEventListener("click", () => pedir($("mes").value.toLowerCase()));
+    escolher(0);
+
+    // Formulário: erro ao sair do campo, limpa ao digitar
+    const regras = {
+      nome: (v) => (v.trim().length >= 2 ? "" : "Escreva seu nome."),
+      whats: (v) => (v.replace(/\D/g, "").length >= 10 ? "" : "Use DDD e número, ex.: (54) 99999-9999."),
+    };
+    function conferir(id) {
+      const c = document.getElementById(id), msg = regras[id](c.value);
+      document.getElementById("erro-" + id).textContent = msg;
+      c.setAttribute("aria-invalid", String(!!msg));
+      return msg;
+    }
+    Object.keys(regras).forEach((id) => {
+      const c = document.getElementById(id);
+      c.addEventListener("blur", () => conferir(id));
+      c.addEventListener("input", () => { document.getElementById("erro-" + id).textContent = ""; c.removeAttribute("aria-invalid"); });
+    });
+    document.getElementById("form-roteiro").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const erros = Object.keys(regras).filter(conferir);
+      if (erros.length) { document.getElementById(erros[0]).focus(); return; }
+      avisoDemo("Pedido de roteiro enviado. Num site real, ele chegaria no WhatsApp da agência.");
+      e.target.reset();
+    });
+  
+  </script>
+</body>
+</html>

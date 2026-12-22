@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvem Odontologia | Exemplo de site de clínica</title>
+  <meta name="description" content="Exemplo de site para clínica com agendamento online, criado por Franceschetto.">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200..1000&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base-exemplo.css?v=1">
+  <link rel="stylesheet" href="faixa-exemplo.css?v=5">
+  <style>
+    :root { --mar: #0E3A44; --mar-2: #41606A; --ceu: #DCE4E8; --pele: #FFC9B5; --papel: #fff; --linha: #CBD7DC; --foco: #0E3A44; --larg: 1200px; }
+    body { font-family: Nunito, system-ui, sans-serif; color: var(--mar); background: #fff; font-size: 1.125rem; }
+    h1, h2, h3 { font-weight: 800; line-height: 1.06; letter-spacing: -.025em; }
+    h2 { font-size: clamp(2.3rem, 5.4vw, 4.6rem); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--mar); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #1B5563; } .btn:disabled { background: #DDE4E7; color: #5B6C72; }
+    .btn.claro { background: transparent; color: var(--mar); box-shadow: inset 0 0 0 2px var(--mar); } .btn.claro:hover { background: var(--ceu); }
+
+    /* Respire: céu aberto e uma palavra que enche e esvazia */
+    .hero { position: relative; isolation: isolate; overflow: hidden; background: #CDD3D6; height: calc(100svh - 64px); min-height: 580px; max-height: 1080px; display: flex; flex-direction: column; }
+    .hero > img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+    @media (min-width: 801px) { .hero > img { left: auto; right: 0; width: 57%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); } .mao img { left: auto !important; right: 0; width: 58% !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); } }
+    .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(16px, 3.6vw, 56px); } .topo a { min-height: 44px; display: inline-flex; align-items: center; color: var(--mar); text-decoration: none; font-weight: 700; } .topo nav { display: flex; gap: 28px; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; } .topo .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -.03em; }
+    .ar { padding: clamp(4px, 2svh, 28px) clamp(16px, 3.6vw, 56px) 0; }
+    .ar h1 { font-size: clamp(4.4rem, min(18vw, 31svh), 17rem); line-height: .98; letter-spacing: -.05em; font-weight: 500; }
+    .respirando h1 { animation: respira 8s cubic-bezier(.45,0,.55,1) 3; }
+    @keyframes respira { 0%, 100% { font-weight: 200; } 50% { font-weight: 900; } }
+    .ar p { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.4; max-width: 27ch; margin-top: 10px; font-weight: 600; } .ar .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .ar .livre { font-size: 1.05rem; margin-top: 18px; max-width: none; font-weight: 500; } .livre strong { display: block; }
+
+    /* Medos */
+    .medos { background: var(--mar); color: #fff; padding: clamp(56px, 8vw, 120px) 0; } .medos :focus-visible { outline-color: var(--pele); }
+    .medos h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 600; letter-spacing: -.01em; margin-bottom: 20px; }
+    .medo { border-top: 1px solid rgba(255,255,255,.28); } .medo:last-child { border-bottom: 1px solid rgba(255,255,255,.28); }
+    .medo button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: clamp(12px, 1.6vw, 20px) 0; border: 0; background: none; text-align: left; color: #fff; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; font-size: clamp(1.9rem, 5.6vw, 4.8rem); transition: color .2s; } .medo button:hover, .medo button[aria-expanded="true"] { color: var(--pele); }
+    .medo i { flex: none; position: relative; width: 30px; height: 30px; } .medo i::before, .medo i::after { content: ""; position: absolute; inset: 13px 0; background: currentColor; border-radius: 2px; transition: transform .3s; } .medo i::after { transform: rotate(90deg); } [aria-expanded="true"] i::after { transform: none !important; }
+    .cala { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1), visibility .45s; } .aberto .cala { grid-template-rows: 1fr; visibility: visible; } .cala > div { overflow: hidden; } .cala p { font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.5; max-width: 54ch; padding: 0 0 clamp(20px, 3vw, 36px); }
+
+    /* Mão */
+    .mao { position: relative; isolation: isolate; min-height: clamp(560px, 58vw, 900px); display: flex; align-items: flex-start; overflow: hidden; background: #07130b; color: #fff; }
+    .mao img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; } .mao::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(4,20,12,.8), rgba(4,20,12,.35) 45%, transparent 65%); }
+    .mao .larg { padding-top: clamp(40px, 5.4vw, 84px); } .mao h2 { font-size: clamp(2.8rem, 8vw, 7rem); letter-spacing: -.04em; } .mao p { font-size: clamp(1.15rem, 1.8vw, 1.5rem); max-width: 40ch; margin-top: 16px; }
+
+    /* 40 minutos em escala real */
+    .tempo { padding: clamp(56px, 9vw, 128px) 0; } .tempo > p { font-size: 1.25rem; margin-top: 14px; max-width: 48ch; }
+    .regua { display: grid; grid-template-columns: 5fr 10fr 15fr 10fr; gap: 6px; margin-top: clamp(32px, 5vw, 64px); }
+    .regua li { min-width: 0; } .regua b { display: flex; align-items: end; height: clamp(110px, 13vw, 170px); padding: 14px 16px; border-radius: 14px; background: var(--ceu); font-size: clamp(1.1rem, 2vw, 1.7rem); font-weight: 800; line-height: 1; } .regua li:nth-child(2) b { background: var(--pele); } .regua li:nth-child(3) b { background: #A9CBD3; } .regua li:nth-child(4) b { background: var(--mar); color: #fff; }
+    .regua h3 { font-size: 1.3rem; margin: 16px 0 6px; } .regua p { color: var(--mar-2); font-size: 1.05rem; line-height: 1.45; max-width: 30ch; }
+
+    .gente { position: relative; } .gente img { width: 100%; height: clamp(360px, 52vw, 800px); object-fit: cover; object-position: 50% 30%; } .gente p { position: absolute; left: var(--gutter); bottom: clamp(20px, 3vw, 44px); max-width: 17ch; background: #fff; border-radius: 18px; padding: 18px 22px; font-size: clamp(1.25rem, 2.2vw, 1.9rem); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+
+    .precos { padding: clamp(56px, 9vw, 120px) 0; } .precos ul { margin-top: 32px; } .precos li { display: grid; grid-template-columns: 1.1fr 1.6fr auto auto; align-items: center; gap: 4px 32px; padding: 16px 0; border-bottom: 1px solid var(--linha); } .precos h3 { font-size: 1.35rem; } .precos p { color: var(--mar-2); } .precos span { font-weight: 700; white-space: nowrap; } .precos button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: var(--ceu); font-weight: 700; } .precos button:hover { background: var(--pele); }
+
+    .agenda { background: var(--ceu); padding: clamp(56px, 8vw, 112px) 0; } .agenda .cab { text-align: center; } .agenda .cab p { margin-top: 10px; font-size: 1.2rem; }
+    .etapas { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 26px; margin-top: 20px; } .etapas li { color: var(--mar-2); font-weight: 600; padding-bottom: 6px; border-bottom: 4px solid transparent; } .etapas li[aria-current] { color: var(--mar); border-color: var(--mar); } .etapas .feita { border-color: #8FAFB8; }
+    .caixa { max-width: 860px; margin: 28px auto 0; background: #fff; border-radius: 28px; padding: clamp(22px, 4.4vw, 52px); } .caixa h3 { font-size: 1.7rem; margin-bottom: 20px; } .caixa h3:focus { outline: 0; }
+    .escolhas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .escolha input { position: absolute; opacity: 0; } .escolha { position: relative; } .escolha > span { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 62px; padding: 10px 18px; border: 2px solid #7C959D; border-radius: 16px; font-weight: 700; cursor: pointer; } .escolha small { font-weight: 500; white-space: nowrap; } .escolha > span:hover { background: #F1F5F6; } .escolha input:checked + span { background: var(--mar); border-color: var(--mar); color: #fff; } .escolha input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 3px; }
+    .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; } .dia { display: grid; justify-items: center; padding: 10px 2px; border: 2px solid #7C959D; border-radius: 16px; background: #fff; line-height: 1.25; } .dia strong { font-size: 1.5rem; } .dia:disabled { border-color: transparent; color: #66787E; background: #F1F4F5; }
+    .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 18px; } .hora { min-height: 48px; border: 2px solid #7C959D; border-radius: 24px; background: #fff; font-weight: 700; } .hora:disabled { border-color: transparent; background: #F1F4F5; color: #66787E; text-decoration: line-through; }
+    .dia[aria-pressed="true"], .hora[aria-pressed="true"] { background: var(--mar); border-color: var(--mar); color: #fff; } .dia:not(:disabled):not([aria-pressed="true"]):hover, .hora:not(:disabled):not([aria-pressed="true"]):hover { background: var(--ceu); }
+    .dica { margin-top: 14px; color: var(--mar-2); } .navegacao { display: flex; justify-content: space-between; gap: 10px; margin-top: 28px; }
+    .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; } .campos label { display: grid; gap: 8px; font-weight: 700; align-content: start; } .campos input, .campos select { min-height: 54px; width: 100%; padding: 0 16px; border: 2px solid #7C959D; border-radius: 14px; background: #fff; font-weight: 500; } [aria-invalid="true"] { border-color: #B3261E !important; }
+    .resumo-agenda { margin-top: 20px; padding: 16px 20px; border-radius: 16px; background: var(--ceu); font-weight: 700; } .feito p { margin: 0 0 24px; font-size: 1.2rem; }
+
+    .fim { padding: clamp(56px, 8vw, 112px) 0; } .faq { margin-top: 24px; } .faq details { border-bottom: 1px solid var(--linha); } .faq summary { padding: 20px 0; font-weight: 800; font-size: 1.3rem; cursor: pointer; } .faq details p { padding: 0 0 22px; max-width: 62ch; color: var(--mar-2); }
+    .local { margin-top: clamp(48px, 6vw, 88px); } .local h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); } .local p { margin-top: 10px; max-width: 60ch; }
+    .rodape { background: var(--mar); color: #fff; padding: 28px 0; font-size: 1rem; } .rodape .larg { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
+
+    @media (max-width: 800px) {
+      .hero { height: calc(100svh - 104px); min-height: 600px; } .hero > img { object-position: 72% 100%; } .topo nav a:not(:last-child) { display: none; }
+      .regua { grid-template-columns: 1fr; gap: 0; } .regua li { display: grid; grid-template-columns: 96px 1fr; gap: 0 18px; } .regua li b { grid-row: 1 / 3; height: auto; align-items: start; border-radius: 0; font-size: 1.1rem; } .regua li:first-child b { border-radius: 14px 14px 0 0; } .regua li:last-child b { border-radius: 0 0 14px 14px; } .regua li:nth-child(1) { min-height: 90px; } .regua li:nth-child(2), .regua li:nth-child(4) { min-height: 150px; } .regua li:nth-child(3) { min-height: 225px; } .regua li { grid-template-rows: auto 1fr; } .regua h3 { margin-top: 12px; } .regua p { padding-bottom: 16px; }
+      .precos li { grid-template-columns: 1fr auto; } .precos li p { grid-column: 1 / -1; grid-row: 2; } .precos li button { grid-column: 2; grid-row: 1; } .precos li span { grid-row: 3; }
+      .gente p { font-size: 1.2rem; } .mao { min-height: 640px; }
+    }
+    @media (max-width: 360px) { .hero { min-height: 700px; } }
+    @media (max-width: 560px) { .escolhas, .campos { grid-template-columns: minmax(0,1fr); } .dias { grid-template-columns: repeat(4, 1fr); } .navegacao .btn { padding: 0 20px; } }
+  </style>
+</head>
+<body>
+  <div class="faixa-exemplo">
+    <span>Este é um <strong>exemplo de site</strong> criado por <strong>Franceschett<span class="fx-toggle" aria-hidden="true"></span></strong></span>
+    <a href="../index.html#exemplos" class="fx-voltar">Voltar ao portfólio</a>
+    <a href="../index.html#monte">Quero um site assim</a>
+  </div>
+  <header class="hero respirando" id="inicio">
+    <img src="https://images.unsplash.com/photo-1499743538388-7ccc7bf72492?w=2400&q=80&auto=format&fit=crop" alt="Pessoa de olhos fechados, com o rosto para o céu" fetchpriority="high">
+    <div class="topo"><a class="logo" href="#inicio">Nuvem</a><nav aria-label="Principal"><a href="#medos">Medos</a><a href="#precos">Valores</a><a href="#duvidas">Dúvidas</a><a href="#agendar">Agendar</a></nav></div>
+    <div class="ar">
+      <h1>Respire.</h1>
+      <p>Somos dentistas para quem tem medo de dentista.</p>
+      <div class="acoes"><a class="btn" href="#agendar">Agendar avaliação gratuita</a></div>
+      <p class="livre"><strong>Próximo horário livre</strong><span id="proximo-livre">calculando…</span></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="medos" id="medos" aria-labelledby="t-medos"><div class="larg">
+      <h2 id="t-medos">Do que você tem medo?</h2>
+      <div id="lista-medos"></div>
+    </div></section>
+
+    <section class="mao" aria-labelledby="t-mao">
+      <img src="https://images.unsplash.com/photo-1708622215061-19a21dbe77ea?w=2200&q=80&auto=format&fit=crop" alt="Mão levantada na frente de folhas verdes" loading="lazy">
+      <div class="larg"><h2 id="t-mao">Levantou a mão, paramos.</h2><p>É o combinado com todo paciente, em qualquer momento. Ninguém pergunta por quê.</p></div>
+    </section>
+
+    <section class="tempo larg" aria-labelledby="t-tempo">
+      <h2 id="t-tempo">Sua primeira visita dura 40 minutos</h2>
+      <p>Veja como ela se divide. A cadeira só aparece depois da conversa.</p>
+      <ol class="regua">
+        <li><b>5 min</b><h3>Você chega</h3><p>Água e música baixa.</p></li>
+        <li><b>10 min</b><h3>A gente conversa</h3><p>Você conta o que sente e do que tem medo. Ainda sem cadeira.</p></li>
+        <li><b>15 min</b><h3>Exame com espelho</h3><p>O dentista mostra na tela tudo o que está vendo, sem mexer em nada.</p></li>
+        <li><b>10 min</b><h3>Plano por escrito</h3><p>Com o valor de cada etapa. Você leva para casa e decide com calma.</p></li>
+      </ol>
+    </section>
+
+    <section class="gente" aria-label="Atendimento">
+      <img src="https://images.unsplash.com/photo-1662837775272-545d8e143ad0?w=2200&q=80&auto=format&fit=crop" alt="Dentista rindo ao lado da cadeira, com paciente em atendimento" loading="lazy">
+      <p>Aqui se ri mais do que se treme.</p>
+    </section>
+
+    <section class="precos larg" id="precos" aria-labelledby="t-precos">
+      <h2 id="t-precos">Sem susto no valor</h2>
+      <ul id="lista-trat"></ul>
+    </section>
+
+    <section class="agenda" id="agendar" aria-labelledby="t-agendar">
+      <div class="larg">
+        <div class="cab">
+          <h2 id="t-agendar">Quando fica bom para você?</h2>
+          <p>Sem ligação. A confirmação chega no WhatsApp.</p>
+          <ol class="etapas" id="etapas"><li aria-current="step">Tratamento</li><li>Dia e horário</li><li>Seus dados</li></ol>
+        </div>
+        <div class="caixa" aria-live="polite">
+          <div class="passo" data-passo="1">
+            <h3>Qual tratamento?</h3>
+            <div class="escolhas" id="escolhas-trat"></div>
+            <div class="navegacao"><span></span><button class="btn" type="button" data-ir="2" id="ir2" disabled>Escolher horário</button></div>
+          </div>
+          <div class="passo" data-passo="2" hidden>
+            <h3>Qual dia e horário?</h3>
+            <div class="dias" id="dias" role="group" aria-label="Dias disponíveis"></div>
+            <div class="horas" id="horas" role="group" aria-label="Horários disponíveis"></div>
+            <p class="dica" id="dica-hora">Escolha um dia para ver os horários.</p>
+            <div class="navegacao"><button class="btn claro" type="button" data-ir="1">Voltar</button><button class="btn" type="button" data-ir="3" id="ir3" disabled>Continuar</button></div>
+          </div>
+          <form class="passo" data-passo="3" id="form-dados" novalidate hidden>
+            <h3>Seus dados</h3>
+            <div class="campos">
+              <label>Nome completo<input id="nome" autocomplete="name" aria-describedby="erro-nome"><span class="erro" id="erro-nome"></span></label>
+              <label>WhatsApp<input id="whats" inputmode="tel" autocomplete="tel" placeholder="(54) 99999-9999" aria-describedby="erro-whats"><span class="erro" id="erro-whats"></span></label>
+              <label>Convênio<select id="convenio"><option>Particular</option><option>Plano odontológico A</option><option>Plano odontológico B</option><option>Plano odontológico C</option></select></label>
+            </div>
+            <p class="resumo-agenda" id="resumo-agenda"></p>
+            <div class="navegacao"><button class="btn claro" type="button" data-ir="2">Voltar</button><button class="btn" type="submit">Confirmar consulta</button></div>
+          </form>
+          <div class="passo feito" data-passo="4" hidden>
+            <span class="ok" aria-hidden="true"></span>
+            <h3 id="feito-titulo">Consulta marcada</h3>
+            <p id="feito-texto"></p>
+            <button class="btn claro" type="button" id="nova">Marcar outra consulta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="fim larg">
+      <section id="duvidas" aria-labelledby="t-duvidas">
+        <h2 id="t-duvidas">Dúvidas frequentes</h2>
+        <div class="faq">
+          <details open><summary>A primeira avaliação é paga?</summary><p>A avaliação inicial é gratuita para novos pacientes. Nela o dentista examina, explica o que precisa ser feito e passa o orçamento.</p></details>
+          <details><summary>Vocês atendem convênio?</summary><p>Sim, atendemos os principais planos odontológicos. Selecione o seu no agendamento e a recepção confirma a cobertura antes da consulta.</p></details>
+          <details><summary>Posso remarcar pelo WhatsApp?</summary><p>Pode. Avise com pelo menos 24 horas de antecedência e escolhemos juntos um novo horário.</p></details>
+          <details><summary>Atendem crianças?</summary><p>Sim, a partir dos 3 anos, com uma consulta de adaptação para a criança conhecer o consultório.</p></details>
+        </div>
+      </section>
+      <section class="local" aria-labelledby="t-local">
+        
+        <h2 id="t-local">Rua dos Ipês, 48, Centro</h2>
+        <p>Passo Fundo. Segunda a sexta, 8h às 20h. Sábado, 8h às 13h. Elevador e vaga para cadeirante.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="rodape"><div class="larg"><span>Nuvem Odontologia, clínica e endereço fictícios para demonstração. Fotos: Unsplash.</span><span>Site de exemplo feito por Franceschetto.</span></div></footer>
+
+  <script src="faixa-exemplo.js?v=4"></script>
+  <script>
+    const TRAT = [
+      { id: "avaliacao", nome: "Avaliação e limpeza", desc: "Exame completo, limpeza e orientação de escovação.", dur: 40, preco: "Avaliação gratuita" },
+      { id: "clareamento", nome: "Clareamento", desc: "Dentes mais claros com acompanhamento do dentista.", dur: 60, preco: "A partir de R$ 690" },
+      { id: "restauracao", nome: "Restauração", desc: "Tratamento de cáries com resina da cor do dente.", dur: 45, preco: "A partir de R$ 180" },
+      { id: "canal", nome: "Tratamento de canal", desc: "Feito com aparelho rotatório, mais rápido e confortável.", dur: 90, preco: "A partir de R$ 750" },
+      { id: "aparelho", nome: "Aparelho ortodôntico", desc: "Fixo ou alinhadores transparentes.", dur: 50, preco: "Avaliação gratuita" },
+      { id: "implante", nome: "Implante dentário", desc: "Planejamento com tomografia e prótese sobre implante.", dur: 60, preco: "Avaliação gratuita" },
+    ];
+    const estado = { trat: null, dia: null, hora: null };
+
+    document.getElementById("lista-trat").innerHTML = TRAT.map((t) => `
+      <li><h3>${t.nome}</h3><p>${t.desc}</p><span>${t.preco}</span><button type="button" data-agendar="${t.id}" aria-label="Agendar ${t.nome}">Agendar</button></li>`).join("");
+
+    /* ---------- Cada medo tem uma resposta ---------- */
+    const MEDOS = [
+      ["Da agulha", "Antes da anestesia vem um gel que adormece a gengiva. Quando a agulha chega, a maioria só sente um aperto. E ela nunca aparece sem aviso."],
+      ["Do barulho", "Você escolhe a música e usa fones. O motor que usamos é elétrico, bem mais silencioso que o antigo."],
+      ["De sentir dor", "Só começamos depois de testar se está tudo dormente. Se incomodar, levante a mão e a gente para."],
+      ["De levar bronca", "Faz cinco anos que não vai ao dentista? Tudo bem. Ninguém aqui vai perguntar por que demorou."],
+      ["Da conta", "O orçamento vem por escrito, etapa por etapa. Nada é feito sem você aprovar o valor antes."],
+    ];
+    const listaMedos = document.getElementById("lista-medos");
+    listaMedos.innerHTML = MEDOS.map(([m, t], i) => `<div class="medo${i ? "" : " aberto"}"><button type="button" aria-expanded="${!i}" aria-controls="medo-${i}">${m}<i aria-hidden="true"></i></button><div class="cala" id="medo-${i}"><div><p>${t}</p></div></div></div>`).join("");
+    listaMedos.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return; const abrir = b.getAttribute("aria-expanded") !== "true";
+      listaMedos.querySelectorAll(".medo").forEach((m) => { const sim = abrir && m.contains(b); m.classList.toggle("aberto", sim); m.querySelector("button").setAttribute("aria-expanded", String(sim)); });
+    });
+
+    document.getElementById("escolhas-trat").innerHTML = TRAT.map((t) => `
+      <label class="escolha"><input type="radio" name="trat" value="${t.id}"><span><span>${t.nome}</span><small>${t.dur} min</small></span></label>`).join("");
+
+    /* ---------- Etapas ---------- */
+    const passos = [...document.querySelectorAll(".passo")];
+    const etapas = [...document.querySelectorAll("#etapas li")];
+    function irPara(n) {
+      passos.forEach((p) => (p.hidden = Number(p.dataset.passo) !== n));
+      etapas.forEach((e, i) => {
+        if (i + 1 === n) e.setAttribute("aria-current", "step"); else e.removeAttribute("aria-current");
+        e.classList.toggle("feita", i + 1 < n);
+      });
+      if (n === 3) document.getElementById("resumo-agenda").textContent = resumo();
+      const alvo = document.querySelector(`.passo[data-passo="${n}"] h3`);
+      if (alvo) { alvo.tabIndex = -1; alvo.focus({ preventScroll: true }); }
+    }
+    document.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => irPara(Number(b.dataset.ir))));
+
+    document.getElementById("escolhas-trat").addEventListener("change", (e) => {
+      estado.trat = TRAT.find((t) => t.id === e.target.value);
+      document.getElementById("ir2").disabled = false;
+      estado.hora = null; desenharHoras();
+    });
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-agendar]"); if (!b) return;
+      const input = document.querySelector(`input[name="trat"][value="${b.dataset.agendar}"]`);
+      input.checked = true; input.dispatchEvent(new Event("change", { bubbles: true }));
+      irPara(2);
+      document.getElementById("agendar").scrollIntoView();
+    });
+
+    /* ---------- Dias e horários ---------- */
+    const SEMANA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+    const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+    const HORAS = ["08:00", "08:45", "09:30", "10:15", "11:00", "13:30", "14:15", "15:00", "15:45", "16:30", "17:15", "18:00", "18:45", "19:30"];
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const dias = Array.from({ length: 14 }, (_, i) => { const d = new Date(hoje); d.setDate(d.getDate() + i + 1); return d; });
+    const ocupado = (d, h) => { let x = d.getDate() * 31 + d.getMonth() * 7 + h.charCodeAt(1) * 3 + h.charCodeAt(3); return x % 3 === 0; };
+
+    const caixaDias = document.getElementById("dias");
+    caixaDias.innerHTML = dias.map((d, i) => `<button type="button" class="dia" data-i="${i}" aria-pressed="false" ${d.getDay() === 0 ? "disabled" : ""} aria-label="${SEMANA[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}${d.getDay() === 0 ? ", fechado" : ""}"><small>${SEMANA[d.getDay()]}</small><strong>${d.getDate()}</strong><small>${MESES[d.getMonth()]}</small></button>`).join("");
+    caixaDias.addEventListener("click", (e) => {
+      const b = e.target.closest(".dia"); if (!b || b.disabled) return;
+      caixaDias.querySelectorAll(".dia").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      estado.dia = dias[Number(b.dataset.i)]; estado.hora = null;
+      desenharHoras();
+    });
+    function horasDoDia(d) { return HORAS.filter((h) => d.getDay() !== 6 || h < "13:00"); }
+    function desenharHoras() {
+      const box = document.getElementById("horas");
+      document.getElementById("ir3").disabled = true;
+      if (!estado.dia) { box.innerHTML = ""; return; }
+      box.innerHTML = horasDoDia(estado.dia).map((h) => {
+        const cheio = ocupado(estado.dia, h);
+        return `<button type="button" class="hora" aria-pressed="false" ${cheio ? 'disabled aria-label="' + h + ', ocupado"' : ""}>${h}</button>`;
+      }).join("");
+      const livres = box.querySelectorAll(".hora:not(:disabled)").length;
+      document.getElementById("dica-hora").textContent = `${livres} horários livres neste dia. Riscados já estão ocupados.`;
+    }
+    document.getElementById("horas").addEventListener("click", (e) => {
+      const b = e.target.closest(".hora"); if (!b || b.disabled) return;
+      document.querySelectorAll(".hora").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      estado.hora = b.textContent;
+      document.getElementById("ir3").disabled = false;
+    });
+
+    function dataLonga(d) { return d.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }); }
+    function resumo() { return `${estado.trat.nome}, ${dataLonga(estado.dia)}, às ${estado.hora} (${estado.trat.dur} min).`; }
+
+    // Próximo horário livre no cartão do topo
+    (() => {
+      for (const d of dias) { if (d.getDay() === 0) continue; const h = horasDoDia(d).find((x) => !ocupado(d, x)); if (h) { document.getElementById("proximo-livre").textContent = `${dataLonga(d)}, às ${h}`; break; } }
+    })();
+
+    /* ---------- Dados e confirmação ---------- */
+    const regras = {
+      nome: (v) => (v.trim().split(/\s+/).length >= 2 ? "" : "Escreva nome e sobrenome."),
+      whats: (v) => (v.replace(/\D/g, "").length >= 10 ? "" : "Use DDD e número, ex.: (54) 99999-9999."),
+    };
+    function conferir(id) {
+      const c = document.getElementById(id), msg = regras[id](c.value);
+      document.getElementById("erro-" + id).textContent = msg;
+      c.setAttribute("aria-invalid", String(!!msg));
+      return msg;
+    }
+    Object.keys(regras).forEach((id) => {
+      const c = document.getElementById(id);
+      c.addEventListener("blur", () => conferir(id));
+      c.addEventListener("input", () => { document.getElementById("erro-" + id).textContent = ""; c.removeAttribute("aria-invalid"); });
+    });
+    document.getElementById("form-dados").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const erros = Object.keys(regras).filter(conferir);
+      if (erros.length) { document.getElementById(erros[0]).focus(); return; }
+      const primeiro = document.getElementById("nome").value.trim().split(/\s+/)[0];
+      document.getElementById("feito-titulo").textContent = `Consulta marcada, ${primeiro}`;
+      document.getElementById("feito-texto").textContent = `${resumo()} Num site real, a confirmação chegaria agora no seu WhatsApp.`;
+      irPara(4);
+    });
+    document.getElementById("nova").addEventListener("click", () => {
+      document.getElementById("form-dados").reset();
+      document.querySelectorAll('input[name="trat"]').forEach((i) => (i.checked = false));
+      caixaDias.querySelectorAll(".dia").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      Object.assign(estado, { trat: null, dia: null, hora: null });
+      document.getElementById("ir2").disabled = true; desenharHoras();
+      document.getElementById("dica-hora").textContent = "Escolha um dia para ver os horários.";
+      irPara(1);
+    });
+  
+  </script>
+</body>
+</html>

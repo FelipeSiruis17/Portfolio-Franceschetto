@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morada Sul Imóveis | Exemplo de site de imobiliária</title>
+  <meta name="description" content="Exemplo de site para imobiliária em que o visitante anda pelos cômodos de cada imóvel, criado por Franceschetto.">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base-exemplo.css?v=1">
+  <link rel="stylesheet" href="faixa-exemplo.css?v=5">
+  <style>
+    :root { --preto: #15171C; --cinza: #565B66; --linha: #DEE0E5; --placa: #FFD21A; --foco: #1D4ED8; --larg: 1280px; }
+    body { font-family: Archivo, system-ui, sans-serif; color: var(--preto); background: #fff; font-size: 1.0625rem; }
+    h1, h2, h3, .nome, .valor { font-stretch: 118%; font-weight: 800; line-height: 1.02; letter-spacing: -.03em; text-wrap: balance; }
+    h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border: 0; border-radius: 6px; background: var(--preto); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #333845; }
+    .btn.placa { background: var(--placa); color: var(--preto); } .btn.placa:hover { background: #FFE36B; }
+    [id] { scroll-margin-top: 16px; }
+
+    /* A visita: a foto é o site */
+    .visita { position: relative; height: calc(100svh - 64px); min-height: 560px; max-height: 1100px; overflow: hidden; isolation: isolate; background: #101319; color: #fff; }
+    .visita .cena { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.09); transition: opacity .8s ease, transform 1.5s cubic-bezier(.2,.7,.2,1); }
+    .visita .cena.atual { opacity: 1; transform: none; }
+    .visita::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(10,12,18,.6), transparent 20%, rgba(10,12,18,.12) 32%, rgba(10,12,18,.58) 56%, rgba(10,12,18,.92)); }
+    .visita :focus-visible { outline-color: var(--placa); }
+    .topo { position: absolute; inset: 0 0 auto; padding: 14px clamp(16px, 3.4vw, 52px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .topo a { color: #fff; text-decoration: none; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; } .topo nav { display: flex; gap: 28px; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .topo .logo { font-size: 1.4rem; font-weight: 800; font-stretch: 118%; letter-spacing: -.03em; }
+    .pe { position: absolute; inset: auto 0 0; padding: 0 clamp(16px, 3.4vw, 52px); }
+    .fala { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; padding-bottom: clamp(16px, 3svh, 32px); }
+    .fala h1, .fala .comodo { font-size: clamp(2.6rem, min(7.2vw, 13svh), 6rem); }
+    .fala h1, .fala .comodo, .fala p { text-shadow: 0 1px 18px rgba(10,12,18,.45); }
+    .fala p { margin-top: 12px; font-size: clamp(1.05rem, 1.4vw, 1.3rem); max-width: 44ch; line-height: 1.45; }
+    .fala .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn.vidro { background: #fff; color: var(--preto); } .btn.vidro:hover { background: #E8EAF0; }
+    .anuncio { flex: none; width: 250px; background: var(--placa); color: var(--preto); padding: 18px 20px 16px; border-radius: 4px; box-shadow: 0 16px 36px rgba(0,0,0,.4); }
+    .anuncio span { display: block; } .anuncio .tipo { font-weight: 900; font-stretch: 125%; font-size: 1.65rem; letter-spacing: -.03em; line-height: 1; } .anuncio .valor { font-size: 1.45rem; font-weight: 700; font-stretch: 100%; margin: 10px 0 4px; }
+    .comodos { display: flex; gap: 4px; margin: 0 calc(clamp(16px, 3.4vw, 52px) * -1); padding: 0 clamp(16px, 3.4vw, 52px); overflow-x: auto; scrollbar-width: none; border-top: 1px solid rgba(255,255,255,.35); }
+    .comodos button { flex: none; min-height: 62px; padding: 0 18px; margin-top: -1px; border: 0; border-top: 5px solid transparent; background: none; color: #fff; font-weight: 600; } .comodos button:first-child { margin-left: -18px; }
+    .comodos button:hover { border-top-color: rgba(255,255,255,.6); } .comodos button[aria-current="true"] { border-top-color: var(--placa); color: var(--placa); }
+
+    /* A casa em detalhes */
+    .casa { padding: clamp(56px, 8vw, 116px) 0 clamp(48px, 7vw, 96px); }
+    .casa .desc { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.4; max-width: 40ch; margin-top: 18px; }
+    .medidas { display: flex; flex-wrap: wrap; gap: 20px clamp(22px, 6vw, 88px); margin: clamp(28px, 4vw, 48px) 0 clamp(40px, 5vw, 72px); } .medidas b { display: block; font-size: clamp(2.2rem, 4vw, 3.4rem); font-stretch: 118%; letter-spacing: -.04em; line-height: 1; } .medidas span { color: var(--cinza); }
+    .contas { display: grid; grid-template-columns: 1.15fr 1fr; background: #F0F2F5; border-radius: 10px; }
+    .contas > * { padding: clamp(24px, 3.6vw, 52px); } .contas > * + * { border-left: 2px solid #fff; } .contas h3 { font-size: 1.7rem; margin-bottom: 22px; }
+    label { font-weight: 600; display: grid; gap: 8px; align-content: start; } input, select { font-weight: 400; } input:not([type="range"]), select { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #7A808C; border-radius: 6px; background: #fff; }
+    input[type="range"] { width: 100%; height: 44px; accent-color: var(--preto); } [aria-invalid="true"] { border-color: #B3261E !important; }
+    .contas label + label { margin-top: 18px; } .contas .btn { margin-top: 22px; width: 100%; } .erro { color: #A31B14; font-weight: 600; margin-top: 10px; } .erro:empty { display: none; }
+    .parcela { margin-top: 24px; } .parcela strong { display: block; font-size: clamp(2.1rem, 3.6vw, 3.1rem); font-weight: 800; font-stretch: 118%; letter-spacing: -.04em; line-height: 1.1; } .nota { color: var(--cinza); font-size: .95rem; margin-top: 8px; }
+
+    /* Todas as casas */
+    .todas { border-top: 1px solid var(--linha); padding: clamp(56px, 8vw, 112px) 0; }
+    .filtro { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; } .filtro button { min-height: 46px; padding: 0 20px; border: 2px solid var(--preto); border-radius: 6px; background: #fff; font-weight: 700; } .filtro button[aria-pressed="true"] { background: var(--preto); color: #fff; }
+    .porta { display: grid; grid-template-columns: clamp(220px, 30vw, 400px) 1fr auto; gap: 0 clamp(20px, 3.4vw, 52px); align-items: center; width: 100%; padding: 22px 0; border: 0; border-bottom: 1px solid var(--linha); background: none; text-align: left; color: inherit; }
+    .porta .janela { aspect-ratio: 16/10; overflow: hidden; border-radius: 6px; background: var(--linha); } .porta img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); } .porta:hover img { transform: scale(1.06); }
+    .porta .nome { display: block; font-size: clamp(1.7rem, 3.6vw, 3.1rem); } .porta .onde { display: block; color: var(--cinza); margin-top: 10px; } .porta .quanto { text-align: right; } .porta .quanto b { display: block; font-size: 1.4rem; white-space: nowrap; } .porta .quanto span { display: inline-block; margin-top: 8px; font-weight: 700; border-bottom: 4px solid var(--placa); } .porta:hover .quanto span { background: var(--placa); }
+
+    /* Vender: a placa */
+    .vender { background: var(--placa); padding: clamp(56px, 8vw, 116px) 0; } .vender h2 { font-size: clamp(2.6rem, 8vw, 6rem); font-weight: 900; }
+    .vender p { font-size: 1.15rem; margin-top: 14px; max-width: 46ch; } .vender .linha { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 20px 36px; align-items: end; margin-top: 36px; } .vender input[type="range"] { height: 52px; }
+    .vender .valor { font-size: clamp(1.8rem, 4.6vw, 3.9rem); margin-top: 36px; font-variant-numeric: tabular-nums; } .vender .nota { color: #3B3410; }
+    .rodape { padding: 40px 0; } .rodape .larg { display: flex; flex-wrap: wrap; gap: 24px 64px; } .rodape strong { display: block; } .rodape .fim { flex-basis: 100%; color: var(--cinza); font-size: .95rem; }
+
+    @media (max-width: 800px) {
+      .visita { height: calc(100svh - 104px); min-height: 600px; }
+      .visita::before { background: linear-gradient(rgba(10,12,18,.6), transparent 20%, transparent 34%, rgba(10,12,18,.78) 62%, rgba(10,12,18,.94)); } .fala { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 0; padding-bottom: 16px; } .fala .acoes { margin-top: 14px; } .fala .btn { min-height: 50px; padding: 0 20px; }
+      .anuncio { width: max-content; max-width: 100%; margin-bottom: 14px; padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; } .anuncio .tipo { font-size: 1.1rem; } .anuncio .valor { font-size: 1.1rem; margin: 0; } .anuncio .resumo { display: none; }
+      .topo nav { gap: 18px; } .contas, .vender .linha { grid-template-columns: minmax(0, 1fr); } .contas > * + * { border-left: 0; border-top: 2px solid #fff; }
+      .porta { grid-template-columns: minmax(0, 1fr); gap: 14px; } .porta .quanto { text-align: left; display: flex; align-items: baseline; justify-content: space-between; }
+    }
+    @media (max-width: 380px) { .topo nav a:first-child { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .visita .cena { transition: none; transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="faixa-exemplo">
+    <span>Este é um <strong>exemplo de site</strong> criado por <strong>Franceschett<span class="fx-toggle" aria-hidden="true"></span></strong></span>
+    <a href="../index.html#exemplos" class="fx-voltar">Voltar ao portfólio</a>
+    <a href="../index.html#monte">Quero um site assim</a>
+  </div>
+  <section class="visita" id="visita" aria-label="Visita ao imóvel" tabindex="-1">
+    <img class="cena atual" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=80&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1300&q=80&auto=format&fit=crop 1300w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=2200&q=80&auto=format&fit=crop 2200w" sizes="(max-width: 900px) 1300px, 2200px" style="object-position:50% 60%" alt="Casa da Árvore: jardim" fetchpriority="high">
+    <header class="topo"><a class="logo" href="#visita">Morada Sul</a><nav aria-label="Principal"><a href="#todas">Imóveis</a><a href="#vender">Vender</a></nav></header>
+    <div class="pe">
+      <div class="fala">
+        <div id="fala" aria-live="polite"></div>
+        <div class="anuncio" id="anuncio"></div>
+      </div>
+      <div class="comodos" id="comodos" role="group" aria-label="Cômodos"></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="casa larg" id="casa" aria-labelledby="casa-nome">
+      <h2 id="casa-nome"></h2>
+      <p class="desc" id="casa-desc"></p>
+      <div class="medidas" id="medidas"></div>
+      <div class="contas">
+        <div id="simulador">
+          <h3>Quanto fica por mês</h3>
+          <div id="so-venda">
+            <label><span>Entrada: <output id="sim-entrada-txt"></output></span><input type="range" id="sim-entrada" min="20" max="80" step="5" value="30"></label>
+            <label>Prazo<select id="sim-prazo"><option value="120">10 anos</option><option value="240">20 anos</option><option value="360" selected>30 anos</option><option value="420">35 anos</option></select></label>
+          </div>
+          <div class="parcela" aria-live="polite"><span id="sim-rotulo"></span><strong id="sim-parcela"></strong><p class="nota" id="sim-nota"></p></div>
+        </div>
+        <form id="marcar" novalidate>
+          <h3>Gostou? Venha ver de perto</h3>
+          <label>Dia da visita<input type="date" id="v-data" required></label>
+          <label>Seu WhatsApp<input id="v-whats" inputmode="tel" autocomplete="tel" placeholder="(54) 99999-9999" required></label>
+          <p class="erro" id="erro-visita" role="alert"></p>
+          <button class="btn" type="submit">Marcar visita</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="todas" id="todas" aria-labelledby="t-todas"><div class="larg">
+      <h2 id="t-todas">Todas as portas abertas</h2>
+      <div class="filtro" id="filtro" role="group" aria-label="Mostrar"><button type="button" data-f="todos" aria-pressed="true">Todos</button><button type="button" data-f="venda" aria-pressed="false">Comprar</button><button type="button" data-f="aluguel" aria-pressed="false">Alugar</button></div>
+      <div id="lista" aria-live="polite"></div>
+    </div></section>
+
+    <section class="vender" id="vender" aria-labelledby="t-vender"><div class="larg">
+      <h2 id="t-vender"><span style="white-space:nowrap">Vende-se</span> a sua?</h2>
+      <p>Veja uma estimativa na hora. Depois, um corretor avalia no local, sem custo.</p>
+      <div class="linha">
+        <label>Bairro<select id="e-bairro"></select></label>
+        <label><span>Área: <output id="e-area-txt"></output></span><input type="range" id="e-area" min="40" max="400" step="5" value="150"></label>
+        <button class="btn" type="button" id="e-pedir">Pedir avaliação</button>
+      </div>
+      <div class="valor" id="e-valor" aria-live="polite"></div>
+      <p class="nota">Valores fictícios, só para demonstração.</p>
+    </div></section>
+  </main>
+
+  <footer class="rodape"><div class="larg">
+    <p><strong>Morada Sul Imóveis</strong>Avenida das Araucárias, 850, Centro, Passo Fundo</p>
+    <p><strong>Segunda a sexta, 8h30 às 18h</strong>Sábado, 9h às 12h</p>
+    <p class="fim">Imobiliária, imóveis e endereço fictícios para demonstração. Fotos: Unsplash. Site de exemplo feito por Franceschetto.</p>
+  </div></footer>
+
+  <script src="faixa-exemplo.js?v=4"></script>
+  <script>
+    const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+    const real = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const $ = (id) => document.getElementById(id);
+    const plural = (n, um, mais) => `${n} ${n === 1 ? um : mais}`;
+
+    // Cada imóvel é uma visita: [cômodo, foto, o que o corretor diria, foco da foto]
+    const CASAS = [
+      { nome: "Casa da Árvore", tipo: "Casa", bairro: "Petrópolis", negocio: "venda", preco: 2380000, area: 320, q: 4, b: 3, v: 2, desc: "A árvore já estava aqui, e a casa foi desenhada em volta dela. A sala abre inteira para o jardim.",
+        comodos: [["Jardim", "1600585154340-be6161a56a0c", "No fim da tarde, a casa acende e a árvore vira o centro de tudo.", "50% 60%"], ["De dia", "1600607688969-a5bfcd646154", "O mesmo jardim com sol. A varanda fica na sombra depois do almoço.", "50% 60%"], ["Sala", "1600607687939-ce8a6c25118c", "As portas de vidro correm, e a sala e o jardim viram um lugar só."], ["Jantar", "1600607687920-4e2a09cf159d", "Mesa para oito, com o jardim dos dois lados."], ["Cozinha", "1600585152220-90363fe7e115", "Ilha de quatro lugares e uma despensa que some atrás da porta."], ["Quarto", "1600607687644-c7171b42498f", "A suíte dá para as copas das árvores."], ["Banheiro", "1600566752355-35792bedcfea", "Banheira embaixo da janela, sem vizinho olhando."]] },
+      { nome: "Casa Clara", tipo: "Casa", bairro: "Jardim América", negocio: "venda", preco: 980000, area: 185, q: 3, b: 2, v: 2, desc: "Nova, toda em um andar e com luz natural o dia inteiro. Cozinha, jantar e sala no mesmo ambiente.",
+        comodos: [["Sala", "1649083048770-82e8ffd80431", "Pé-direito alto, com viga de madeira aparente."], ["Ambiente todo", "1649083048337-4aeb6dda80bb", "Quem cozinha participa da conversa."], ["Cozinha", "1649083048428-3d8ed23a3ce0", "Ilha grande e armários até o teto."]] },
+      { nome: "Casa da Piscina", tipo: "Casa", bairro: "Vila Rodrigues", negocio: "venda", preco: 1890000, area: 290, q: 4, b: 4, v: 3, desc: "Da rua, ninguém imagina. Passando a porta, a casa toda se volta para a piscina.",
+        comodos: [["Frente", "1600566753190-17f0baa2a6c3", "Fachada de madeira e entrada sem degraus."], ["Sala", "1600566753086-00f18fb6b3ea", "Vidro de ponta a ponta. O cachorro já escolheu o lugar dele."], ["Piscina", "1600566753151-384129cf4e3e", "A piscina fica a três passos do sofá."]] },
+      { nome: "Apartamento dos Janelões", tipo: "Apartamento", bairro: "Centro", negocio: "aluguel", preco: 4900, cond: 850, area: 140, q: 2, b: 2, v: 2, desc: "Andar alto, de esquina, com janela em dois lados da sala e lareira para o inverno.",
+        comodos: [["Sala", "1560448204-e02f11c3d0e2", "Vista aberta para os telhados e para a mata."], ["Varanda", "1560448205-17d3a46c84de", "A porta da varanda fica do lado da poltrona."], ["Jantar", "1560448204-61dc36dc98c8", "A mesa fica de frente para a lareira."], ["Quarto", "1560448205-4d9b3e6bb6db", "Três janelas e lugar para uma escrivaninha."]] },
+      { nome: "Casa da Lareira", tipo: "Casa", bairro: "São José", negocio: "aluguel", preco: 3600, cond: 0, area: 130, q: 3, b: 1, v: 1, desc: "Casa antiga reformada com cuidado, com o tijolo e o assoalho originais. Aceita bichos.",
+        comodos: [["Sala", "1780571249151-3baafcc7b061", "Sol da manhã e assoalho de madeira."], ["Lareira", "1780547300423-c6a539738adb", "Tijolo original, funcionando."]] },
+    ];
+    let pedida = null, casa = 0, comodo = 0, dentro = false;
+    const visita = $("visita");
+    const preco = (c) => real(c.preco) + (c.negocio === "aluguel" ? " por mês" : "");
+
+    function mostrarCena() {
+      const c = CASAS[casa], [nome, id, frase, foco] = c.comodos[comodo], w = innerWidth > 900 ? 2200 : 1300;
+      if (dentro) {
+      const img = new Image(); img.dataset.preparada = "1";
+      img.className = "cena"; img.alt = `${c.nome}: ${nome.toLowerCase()}`; img.src = foto(id, w); if (foco) img.style.objectPosition = foco;
+      visita.prepend(img); pedida = img;
+      const entrar = () => { if (!img.isConnected || img !== pedida) return; const velhas = [...visita.querySelectorAll(".cena")].filter((x) => x !== img); visita.insertBefore(img, visita.querySelector(".topo")); img.getBoundingClientRect(); img.classList.add("atual"); setTimeout(() => velhas.forEach((v) => v.remove()), 900); };
+      (img.decode ? img.decode() : Promise.resolve()).then(entrar, entrar);
+      }
+      $("fala").innerHTML = !dentro
+        ? `<h1>Entre, a porta está aberta.</h1><p>Aqui você anda pelos imóveis antes de marcar a visita. Hoje, a ${c.nome}, em Passo Fundo.</p><div class="acoes"><button class="btn placa" type="button" data-passo="2">Entrar na casa</button><a class="btn vidro" href="#todas">Ver outros imóveis</a></div>`
+        : `<h2 class="comodo">${nome}</h2><p>${frase}</p><div class="acoes">${comodo < c.comodos.length - 1 ? `<button class="btn placa" type="button" data-passo="${comodo + 1}">Ir para: ${c.comodos[comodo + 1][0].toLowerCase()}</button>` : `<a class="btn placa" href="#casa">Marcar visita</a>`}<a class="btn vidro" href="#casa">Preço e detalhes</a></div>`;
+      $("comodos").innerHTML = c.comodos.map(([n], i) => `<button type="button" data-passo="${i}" aria-current="${i === comodo}">${n}</button>`).join("");
+      const at = $("comodos").querySelector('[aria-current="true"]'), cx = $("comodos"); cx.scrollLeft = at.offsetLeft - cx.clientWidth / 2 + at.offsetWidth / 2;
+      $("anuncio").innerHTML = `<span class="tipo">${c.negocio === "venda" ? "Vende-se" : "Aluga-se"}</span><span class="valor">${preco(c)}</span><span class="resumo">${c.bairro}, ${plural(c.q, "quarto", "quartos")}, ${c.area} m²</span>`;
+      const prox = c.comodos[comodo + 1]; if (prox) new Image().src = foto(prox[1], w);
+    }
+    function ir(n) { comodo = Math.max(0, Math.min(CASAS[casa].comodos.length - 1, n)); dentro = true; mostrarCena(); }
+    visita.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-passo]"); if (!b) return;
+      const aba = b.closest(".comodos"); ir(Number(b.dataset.passo));
+      (aba ? $("comodos").querySelector('[aria-current="true"]') : $("fala").querySelector(".btn")).focus({ preventScroll: true });
+    });
+    visita.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") ir(comodo + 1); else if (e.key === "ArrowLeft") ir(comodo - 1); else return; if (document.activeElement === document.body) visita.focus({ preventScroll: true }); });
+    let x0 = null;
+    visita.addEventListener("touchstart", (e) => { x0 = e.target.closest(".comodos") ? null : e.touches[0].clientX; }, { passive: true });
+    visita.addEventListener("touchend", (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 60) ir(comodo + (d < 0 ? 1 : -1)); x0 = null; });
+
+    function detalhes() {
+      const c = CASAS[casa];
+      $("casa-nome").textContent = `${c.nome}, ${c.bairro}`; $("casa-desc").textContent = c.desc;
+      $("medidas").innerHTML = [[`${c.area} m²`, "de área"], [c.q, "quartos"], [c.b, c.b > 1 ? "banheiros" : "banheiro"], [c.v, c.v > 1 ? "vagas" : "vaga"]].map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
+      $("so-venda").hidden = c.negocio !== "venda"; simular();
+    }
+    function simular() {
+      const c = CASAS[casa];
+      if (c.negocio === "aluguel") { $("sim-rotulo").textContent = "Aluguel com condomínio"; $("sim-parcela").textContent = real(c.preco + c.cond); $("sim-nota").textContent = c.cond ? `${real(c.preco)} de aluguel e ${real(c.cond)} de condomínio.` : "Sem condomínio."; return; }
+      const pct = Number($("sim-entrada").value), n = Number($("sim-prazo").value), entrada = c.preco * pct / 100, i = Math.pow(1.105, 1 / 12) - 1;
+      $("sim-entrada-txt").textContent = `${pct}% (${real(entrada)})`; $("sim-rotulo").textContent = `Parcela de um imóvel de ${real(c.preco)}`;
+      $("sim-parcela").textContent = real((c.preco - entrada) * i / (1 - Math.pow(1 + i, -n))); $("sim-nota").textContent = "Simulação com juros de 10,5% ao ano e parcelas fixas. O valor real depende do banco.";
+    }
+    $("sim-entrada").addEventListener("input", simular); $("sim-prazo").addEventListener("change", simular);
+
+    let mostrar = "todos";
+    function listar() {
+      $("lista").innerHTML = CASAS.map((c, i) => [c, i]).filter(([c]) => mostrar === "todos" || c.negocio === mostrar).map(([c, i]) => `<button type="button" class="porta" data-casa="${i}"><span class="janela"><img src="${foto(c.comodos[0][1], 800)}" alt="" loading="lazy"></span><span><span class="nome">${c.nome}</span><span class="onde">${c.tipo}, ${c.bairro}, ${plural(c.q, "quarto", "quartos")}, ${c.area} m²</span></span><span class="quanto"><b>${preco(c)}</b><span>${i === casa ? "Visitar de novo" : "Entrar"}</span></span></button>`).join("");
+    }
+    $("filtro").addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; mostrar = b.dataset.f; $("filtro").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); listar(); });
+    $("lista").addEventListener("click", (e) => { const b = e.target.closest("[data-casa]"); if (!b) return; casa = Number(b.dataset.casa); comodo = 0; dentro = true; mostrarCena(); detalhes(); listar(); visita.scrollIntoView(); visita.focus({ preventScroll: true }); });
+
+    const hoje = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+    const vData = $("v-data"), vWhats = $("v-whats"), erroV = $("erro-visita"); vData.min = hoje;
+    $("marcar").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const okD = vData.value && vData.value >= hoje, okW = vWhats.value.replace(/\D/g, "").length >= 10;
+      vData.setAttribute("aria-invalid", String(!okD)); vWhats.setAttribute("aria-invalid", String(!okW));
+      if (!okD) { erroV.textContent = "Escolha o dia da visita, a partir de hoje."; vData.focus(); return; }
+      if (!okW) { erroV.textContent = "Informe seu WhatsApp com DDD."; vWhats.focus(); return; }
+      erroV.textContent = "";
+      avisoDemo(`Visita à ${CASAS[casa].nome} pedida para ${new Date(vData.value + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}. Num site real, o corretor confirmaria no WhatsApp.`.replace("à Apartamento", "ao Apartamento"));
+      e.target.reset();
+    });
+    [vData, vWhats].forEach((c) => c.addEventListener("input", () => { c.removeAttribute("aria-invalid"); erroV.textContent = ""; }));
+
+    const M2 = { "Centro": 7200, "Jardim América": 5300, "Petrópolis": 7400, "São José": 4300, "Vila Rodrigues": 6500 };
+    $("e-bairro").innerHTML = Object.keys(M2).map((b) => `<option>${b}</option>`).join("");
+    function estimar() { const v = M2[$("e-bairro").value] * $("e-area").value, mil = (x) => real(Math.round(x / 10000) * 10000); $("e-area-txt").textContent = `${$("e-area").value} m²`; $("e-valor").textContent = `${mil(v * .93)} a ${mil(v * 1.07)}`; }
+    $("e-bairro").addEventListener("change", estimar); $("e-area").addEventListener("input", estimar); estimar();
+    $("e-pedir").addEventListener("click", () => avisoDemo("Avaliação pedida. Num site real, o corretor chamaria no WhatsApp."));
+
+    mostrarCena(); detalhes(); listar();
+  </script>
+</body>
+</html>

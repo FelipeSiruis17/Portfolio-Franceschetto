@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fio Reto Barbearia | Exemplo de site de barbearia</title>
+  <meta name="description" content="Exemplo de site para barbearia com agendamento, criado por Franceschetto.">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base-exemplo.css?v=1">
+  <link rel="stylesheet" href="faixa-exemplo.css?v=5">
+  <style>
+    :root { --preto: #101112; --grafite: #1D1F21; --branco: #FFFFFF; --verm: #D21F2B; --azul: #1C3F94; --cinza: #5B6066; --claro: #E9EBEC; --foco: #1C3F94; --larg: 1360px; }
+    body { font-family: "Archivo", system-ui, sans-serif; color: var(--preto); background: #fff; font-size: 1.0625rem; }
+    h1, h2, h3, .gigante { font-weight: 900; font-stretch: 62%; line-height: .95; letter-spacing: 0; word-spacing: .1em; }
+    h2 { font-size: clamp(3rem, 8vw, 7.4rem); }
+    .poste { background: repeating-linear-gradient(-45deg, #fff 0 22px, var(--verm) 22px 44px, #fff 44px 66px, var(--azul) 66px 88px); background-size: 124.45px 124.45px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; background: var(--verm); color: #fff; font-weight: 700; text-decoration: none; } .btn:hover { background: #A81420; } .btn:disabled { background: #44484C; color: #C3C7CA; }
+
+    .hero { position: relative; color: #fff; background: var(--preto); display: grid; grid-template-columns: clamp(28px, 6vw, 96px) 1fr; min-height: min(860px, 92vh); }
+    .hero .poste { animation: girar 6s linear infinite; } @keyframes girar { to { background-position: 0 -124.45px; } }
+    .hero-dentro { position: relative; isolation: isolate; display: flex; flex-direction: column; padding: 0 var(--gutter); }
+    .hero-dentro > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(1) contrast(1.1); } .hero-dentro::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(16,17,18,.7), rgba(16,17,18,.45) 40%, rgba(16,17,18,.86)); }
+    .hero :focus-visible, .precos :focus-visible, .resumo :focus-visible { outline-color: #fff; }
+    .topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding: 22px 0; } .topo nav { display: flex; gap: 24px; } .topo a { color: #fff; text-decoration: none; font-weight: 600; padding: 10px 0; } .topo nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .hero h1 { margin-top: auto; padding-top: 48px; font-size: clamp(6rem, 25vw, 24rem); line-height: .76; letter-spacing: -.01em; word-spacing: 0; margin-left: -.03em; }
+    .hero-base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px 48px; padding: 36px 0 40px; } .hero-base p { font-size: 1.25rem; max-width: 40ch; } .acao { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; } .acao span strong { display: block; font-size: 1.2rem; }
+
+    .agendar { padding: clamp(56px, 8vw, 112px) 0; } .agendar .intro { margin-top: 18px; font-size: 1.15rem; max-width: 52ch; }
+    .agenda { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+    .bloco + .bloco { margin-top: 48px; } .bloco h3 { font-size: 2.3rem; padding-bottom: 14px; border-bottom: 4px solid var(--preto); }
+    .servico { display: block; position: relative; cursor: pointer; border-bottom: 1px solid #B9BEC2; } .servico input { position: absolute; opacity: 0; }
+    .servico > span { display: grid; grid-template-columns: 1fr auto; padding: 16px 0 16px 48px; transition: background .15s; } .servico > span::before { content: ""; position: absolute; left: 4px; top: 22px; width: 26px; height: 26px; border: 3px solid var(--preto); }
+    .servico strong, .servico .valor { font-weight: 900; font-stretch: 62%; font-size: 1.8rem; line-height: 1.1; } .servico small { font-size: 1rem; color: var(--cinza); }
+    .servico strong, .barbeiro strong { word-spacing: .1em; }
+    .servico:hover > span { background: var(--claro); } .servico input:checked + span { background: var(--preto); color: #fff; padding-right: 14px; } .servico input:checked + span small { color: #D5D8DA; } .servico input:checked + span::before { border-color: #fff; background: var(--verm); left: 12px; } .servico input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 2px; }
+    .barbeiros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; } .barbeiro { border: 2px solid var(--preto); background: #fff; text-align: left; padding: 0 0 16px; display: flex; flex-direction: column; } .barbeiro > strong, .barbeiro > small { padding: 0 16px; } .barbeiro .retrato { display: block; width: 100%; height: clamp(170px, 19vw, 260px); overflow: hidden; margin-bottom: 14px; background: var(--preto); } .barbeiro .retrato img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: grayscale(1) contrast(1.08); } .barbeiro strong { font-weight: 900; font-stretch: 62%; font-size: 1.9rem; line-height: 1; } .barbeiro small { font-size: .98rem; margin-top: 4px; }
+    .dias { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-top: 18px; } .dia { border: 2px solid var(--preto); background: #fff; min-height: 78px; padding: 6px 0; } .dia small { display: block; font-size: .88rem; } .dia strong { font-weight: 900; font-stretch: 62%; font-size: 1.9rem; line-height: 1; } .dia:disabled { border-color: transparent; background: var(--claro); color: #63686C; }
+    .horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin-top: 16px; } .hora { min-height: 50px; border: 2px solid var(--preto); background: #fff; font-weight: 700; } .aviso-horas { margin-top: 12px; color: var(--cinza); }
+    .barbeiro:hover, .dia:not(:disabled):hover, .hora:hover { background: var(--claro); } .barbeiro[aria-pressed="true"], .dia[aria-pressed="true"], .hora[aria-pressed="true"] { background: var(--preto); color: #fff; }
+    .resumo { position: sticky; top: 24px; background: var(--preto); color: #fff; padding: 28px; } .resumo::before { content: ""; display: block; height: 18px; margin: -28px -28px 24px; background: repeating-linear-gradient(-45deg, #fff 0 12px, var(--verm) 12px 24px, #fff 24px 36px, var(--azul) 36px 48px); }
+    .resumo h3 { font-size: 2.4rem; } .resumo dl { margin: 16px 0; } .resumo dl div { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px solid #44484C; } .resumo dd { font-weight: 700; text-align: right; }
+    .total { display: flex; justify-content: space-between; align-items: end; margin-bottom: 20px; } .total strong { font-weight: 900; font-stretch: 62%; font-size: 4rem; line-height: .85; }
+    #form-agenda { display: grid; gap: 14px; } #form-agenda label { font-weight: 600; display: grid; gap: 6px; } #form-agenda input { width: 100%; min-height: 52px; border: 2px solid #fff; background: #fff; color: var(--preto); padding: 0 14px; font-weight: 400; } .resumo .erro { color: #FF9EA4; } .resumo [aria-invalid="true"] { border-color: #FF5A64 !important; }
+    .confirmado { margin-top: 16px; background: #fff; color: var(--preto); padding: 16px; } .confirmado strong { display: block; }
+
+    .trabalhos { background: var(--preto); color: #fff; padding: clamp(56px, 8vw, 112px) 0 0; } .mural { margin-top: 48px; display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(150px, 21vw, 330px); gap: 6px; }
+    .mural figure { overflow: hidden; } .mural img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+    .mural figure:nth-child(1) { grid-column: span 5; grid-row: span 2; } .mural figure:nth-child(2) { grid-column: span 4; } .mural figure:nth-child(3) { grid-column: span 3; } .mural figure:nth-child(4) { grid-column: span 4; } .mural figure:nth-child(5) { grid-column: span 3; } .mural figure:nth-child(6) { grid-column: 1 / -1; }
+
+    .clube { background: var(--azul); color: #fff; padding: clamp(56px, 8vw, 112px) 0; } .clube :focus-visible { outline-color: #fff; } .clube .larg { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px clamp(32px, 6vw, 96px); align-items: center; } .clube .larg > div:first-child p { margin-top: 20px; font-size: 1.2rem; max-width: 34ch; }
+    .planos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .plano { background: #fff; color: var(--preto); padding: 26px; display: flex; flex-direction: column; } .plano h3 { font-size: 2rem; } .plano .preco { font-weight: 900; font-stretch: 62%; font-size: 5rem; line-height: .9; margin: 22px 0 14px; } .plano .preco small { font-size: 1.05rem; font-weight: 500; font-stretch: 100%; } .plano li { padding: 8px 0; border-top: 1px solid #C6CACD; } .plano .btn { margin-top: auto; } .plano ul { margin-bottom: 22px; } .plano:first-child .btn { background: var(--preto); } .plano:first-child .btn:hover { background: #3A3E42; }
+
+    .onde { display: grid; grid-template-columns: 1fr 1.4fr; } .onde > div:first-child { padding: clamp(48px, 7vw, 104px) var(--gutter); } .onde h2 { font-size: clamp(2.8rem, 6vw, 5.6rem); } .onde p { margin-top: 22px; font-size: 1.1rem; } .onde strong { display: block; } .onde .mapa { min-height: 420px; --mapa-fundo: #D9DCDE; --mapa-rua: #fff; --mapa-verde: #C3C8CA; --mapa-agua: #B7C3DA; --mapa-pino: #D21F2B; }
+    .rodape { background: var(--preto); color: #fff; padding: 28px 0; font-size: .98rem; } .rodape .larg { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+
+    @media (max-width: 960px) { .agenda, .clube .larg, .onde { grid-template-columns: minmax(0, 1fr); } .resumo { position: static; } .dias { grid-template-columns: repeat(5, 1fr); } }
+    @media (max-width: 600px) {
+      .planos { grid-template-columns: minmax(0, 1fr); } .barbeiros { grid-template-columns: 1fr 1fr; } .barbeiro:first-child { grid-column: 1 / -1; } .barbeiro:first-child { padding-top: 16px; } .barbeiro:first-child .retrato { display: none; } .topo nav { gap: 16px; }
+      .mural { grid-auto-rows: 200px; } .mural figure:nth-child(n) { grid-column: span 6; grid-row: auto; } .mural figure:nth-child(1), .mural figure:nth-child(6) { grid-column: 1 / -1; } .mural figure:nth-child(1) { grid-row: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="faixa-exemplo">
+    <span>Este é um <strong>exemplo de site</strong> criado por <strong>Franceschett<span class="fx-toggle" aria-hidden="true"></span></strong></span>
+    <a href="../index.html#exemplos" class="fx-voltar">Voltar ao portfólio</a>
+    <a href="../index.html#monte">Quero um site assim</a>
+  </div>
+  <header class="hero">
+    <div class="poste" aria-hidden="true"></div>
+    <div class="hero-dentro">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=2200&q=80&auto=format&fit=crop" alt="" fetchpriority="high">
+      <div class="topo"><span>Barbearia no centro de Passo Fundo</span><nav aria-label="Principal"><a href="#trabalhos">Trabalhos</a><a href="#clube">Clube</a><a href="#onde">Onde fica</a></nav></div>
+      <h1>Fio Reto</h1>
+      <div class="hero-base">
+        <p>Corte na régua, barba alinhada e um café enquanto espera.</p>
+        <div class="acao"><span>Próximo horário para corte<strong id="proximo">calculando…</strong></span><a class="btn" href="#agendar">Agendar horário</a></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="agendar larg" id="agendar" aria-labelledby="t-agendar">
+      <h2 id="t-agendar">Agende seu horário</h2>
+      <p class="intro">Os horários livres mudam conforme o tempo dos serviços e a agenda de cada barbeiro.</p>
+      <div class="agenda">
+        <div>
+          <div class="bloco"><h3>O que vai fazer?</h3><div id="servicos"></div></div>
+          <div class="bloco"><h3>Com quem?</h3><div class="barbeiros" id="barbeiros" role="group" aria-label="Escolha o barbeiro"></div></div>
+          <div class="bloco"><h3>Quando?</h3><div class="dias" id="dias" role="group" aria-label="Dias"></div><div class="horas" id="horas" role="group" aria-label="Horários livres"></div><p class="aviso-horas" id="aviso-horas" aria-live="polite">Escolha pelo menos um serviço e um dia.</p></div>
+        </div>
+        <aside class="resumo" aria-labelledby="t-resumo">
+          <h3 id="t-resumo">Seu horário</h3>
+          <dl>
+            <div><dt>Serviços</dt><dd id="r-servicos">Nenhum</dd></div>
+            <div><dt>Tempo</dt><dd id="r-tempo">0 min</dd></div>
+            <div><dt>Barbeiro</dt><dd id="r-barbeiro">Quem estiver livre</dd></div>
+            <div><dt>Quando</dt><dd id="r-quando">A escolher</dd></div>
+          </dl>
+          <div class="total"><span>Total</span><strong id="r-total">R$ 0</strong></div>
+          <form id="form-agenda" novalidate>
+            <label>Seu nome<input id="nome" autocomplete="given-name" aria-describedby="erro-nome"><span class="erro" id="erro-nome"></span></label>
+            <label>WhatsApp<input id="whats" inputmode="tel" autocomplete="tel" placeholder="(54) 99999-9999" aria-describedby="erro-whats"><span class="erro" id="erro-whats"></span></label>
+            <button class="btn" type="submit" id="confirmar" disabled>Confirmar horário</button>
+          </form>
+          <div class="confirmado" id="confirmado" role="status" hidden></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trabalhos" id="trabalhos" aria-labelledby="t-trab">
+      <div class="larg"><h2 id="t-trab">Sai daqui assim</h2></div>
+      <div class="mural">
+        <figure><img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=1200&q=80&auto=format&fit=crop" alt="Barbeiro aparando a barba com tesoura" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1000&q=80&auto=format&fit=crop" alt="Acabamento de barba com navalha" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=80&auto=format&fit=crop" alt="Cliente sentado na cadeira do barbeiro" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&q=80&auto=format&fit=crop" alt="Barbeiro finalizando o corte com secador" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?w=1000&q=80&auto=format&fit=crop" alt="Corte com tesoura e pente" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=2000&q=80&auto=format&fit=crop" alt="Máquinas de corte, tesoura e pente sobre a bancada" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="clube" id="clube" aria-labelledby="t-clube">
+      <div class="larg">
+        <div><h2 id="t-clube">Clube Fio Reto</h2><p>Pague um valor fixo por mês e venha quantas vezes precisar.</p></div>
+        <div class="planos">
+          <article class="plano"><h3>Corte livre</h3><p class="preco">R$ 99 <small>por mês</small></p><ul><li>Cortes ilimitados</li><li>Prioridade na agenda</li><li>Café e água à vontade</li></ul><button class="btn" type="button" data-plano="Corte livre">Assinar corte livre</button></article>
+          <article class="plano"><h3>Corte e barba livres</h3><p class="preco">R$ 149 <small>por mês</small></p><ul><li>Cortes e barbas ilimitados</li><li>Sobrancelha inclusa</li><li>10% de desconto em produtos</li></ul><button class="btn" type="button" data-plano="Corte e barba livres">Assinar corte e barba</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="onde" id="onde" aria-labelledby="t-onde">
+      <div><h2 id="t-onde">Procure o poste listrado</h2><p><strong>Rua do Comércio Velho, 312</strong>Centro, Passo Fundo</p><p><strong>Terça a sábado</strong>9h às 20h</p><p><strong>Estacionamento</strong>Conveniado na mesma quadra</p></div>
+      <div class="mapa" id="mapa"></div>
+    </section>
+  </main>
+
+  <footer class="rodape"><div class="larg"><span>Fio Reto Barbearia, barbearia e endereço fictícios para demonstração. Fotos: Unsplash.</span><span>Site de exemplo feito por Franceschetto.</span></div></footer>
+
+  <script src="faixa-exemplo.js?v=4"></script>
+  <script src="mapa-exemplo.js?v=1"></script>
+  <script>
+    const SERVICOS = [
+      { id: "corte", nome: "Corte", desc: "Máquina e tesoura, com lavagem", min: 40, preco: 50 },
+      { id: "barba", nome: "Barba", desc: "Toalha quente e navalha", min: 30, preco: 40 },
+      { id: "sobrancelha", nome: "Sobrancelha", desc: "Na navalha ou na pinça", min: 10, preco: 15 },
+      { id: "pigmentacao", nome: "Pigmentação", desc: "Para barba ou cabelo", min: 30, preco: 45 },
+      { id: "infantil", nome: "Corte infantil", desc: "Até 12 anos", min: 30, preco: 40 },
+    ];
+    const foto = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+    const RETRATO = { qualquer: "1553521041-d168abd31de3", rafa: "1602641902219-622a1b9a257a", diego: "1542368826-9a7df1d9fd0b" };
+    const BARBEIROS = [
+      { id: "qualquer", nome: "Quem estiver livre", sigla: "?", obs: "Mais horários" },
+      { id: "rafa", nome: "Rafa", sigla: "R", obs: "Degradê e navalhado" },
+      { id: "diego", nome: "Diego", sigla: "D", obs: "Barba e clássicos" },
+    ];
+    const est = { servicos: new Set(), barbeiro: "qualquer", dia: null, hora: null };
+    const reservados = new Set();
+
+    document.getElementById("servicos").innerHTML = SERVICOS.map((s) => `
+      <label class="servico"><input type="checkbox" value="${s.id}"><span><strong>${s.nome}</strong><span class="valor">R$ ${s.preco}</span><small>${s.desc}, ${s.min} min</small></span></label>`).join("");
+    document.getElementById("barbeiros").innerHTML = BARBEIROS.map((b) => `
+      <button type="button" class="barbeiro" data-id="${b.id}" aria-pressed="${b.id === "qualquer"}"><span class="retrato"><img src="${foto(RETRATO[b.id], 600)}" alt=""></span><strong>${b.nome}</strong><small>${b.obs}</small></button>`).join("");
+
+    const SEM = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const dias = Array.from({ length: 10 }, (_, i) => { const d = new Date(hoje); d.setDate(d.getDate() + i); return d; });
+    document.getElementById("dias").innerHTML = dias.map((d, i) => {
+      const fechado = d.getDay() === 0 || d.getDay() === 1;
+      const rot = i === 0 ? "hoje" : i === 1 ? "amanhã" : SEM[d.getDay()];
+      return `<button type="button" class="dia" data-i="${i}" aria-pressed="false" ${fechado ? "disabled" : ""} aria-label="${rot}, dia ${d.getDate()}${fechado ? ", fechado" : ""}"><small>${rot}</small><strong>${d.getDate()}</strong></button>`;
+    }).join("");
+
+    const minutos = () => [...est.servicos].reduce((t, id) => t + SERVICOS.find((s) => s.id === id).min, 0);
+    const preco = () => [...est.servicos].reduce((t, id) => t + SERVICOS.find((s) => s.id === id).preco, 0);
+    const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+    // Agenda simulada: blocos ocupados por barbeiro, estáveis para cada dia
+    function ocupadoAs(barbeiro, d, ini) {
+      const k = `${barbeiro}${d.getDate()}${d.getMonth()}${ini}`;
+      let h = 7; for (const c of k) h = (h * 33 + c.charCodeAt(0)) % 1009;
+      return h % 5 < 2 || reservados.has(`${barbeiro}|${d.toDateString()}|${ini}`);
+    }
+    function livre(barbeiro, d, ini, dur) {
+      for (let m = ini; m < ini + dur; m += 30) if (ocupadoAs(barbeiro, d, m)) return false;
+      return true;
+    }
+    function horariosLivres() {
+      const d = est.dia, dur = minutos();
+      if (!d || !dur) return [];
+      const agora = new Date(); const minAgora = agora.getHours() * 60 + agora.getMinutes();
+      const lista = [];
+      for (let ini = 9 * 60; ini + dur <= 20 * 60; ini += 30) {
+        if (ini >= 12 * 60 && ini < 13 * 60) continue;
+        if (d.getTime() === hoje.getTime() && ini <= minAgora + 30) continue;
+        const quem = est.barbeiro === "qualquer" ? ["rafa", "diego"].find((b) => livre(b, d, ini, dur)) : (livre(est.barbeiro, d, ini, dur) ? est.barbeiro : null);
+        if (quem) lista.push({ ini, quem });
+      }
+      return lista;
+    }
+    function desenharHoras() {
+      const box = document.getElementById("horas"), aviso = document.getElementById("aviso-horas");
+      const lista = horariosLivres();
+      if (!minutos() || !est.dia) { box.innerHTML = ""; aviso.textContent = "Escolha pelo menos um serviço e um dia."; est.hora = null; return; }
+      if (!lista.length) { box.innerHTML = ""; aviso.textContent = "Sem horários livres neste dia para esse tempo de serviço. Tente outro dia ou outro barbeiro."; est.hora = null; return; }
+      if (est.hora && !lista.some((h) => h.ini === est.hora.ini)) est.hora = null;
+      box.innerHTML = lista.map((h) => `<button type="button" class="hora" data-ini="${h.ini}" data-quem="${h.quem}" aria-pressed="${est.hora && est.hora.ini === h.ini}">${hhmm(h.ini)}</button>`).join("");
+      aviso.textContent = `${lista.length} horários livres para ${minutos()} minutos de serviço.`;
+    }
+    function atualizarResumo() {
+      const nomes = [...est.servicos].map((id) => SERVICOS.find((s) => s.id === id).nome);
+      document.getElementById("r-servicos").textContent = nomes.length ? nomes.join(", ") : "Nenhum";
+      document.getElementById("r-tempo").textContent = `${minutos()} min`;
+      document.getElementById("r-total").textContent = `R$ ${preco()}`;
+      const quem = est.hora ? est.hora.quem : est.barbeiro;
+      document.getElementById("r-barbeiro").textContent = BARBEIROS.find((b) => b.id === quem).nome;
+      document.getElementById("r-quando").textContent = est.hora ? `${est.dia.toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" })}, ${hhmm(est.hora.ini)}` : "A escolher";
+      document.getElementById("confirmar").disabled = !(est.servicos.size && est.hora);
+    }
+    function tudo() { desenharHoras(); atualizarResumo(); }
+
+    document.getElementById("servicos").addEventListener("change", (e) => {
+      if (e.target.checked) est.servicos.add(e.target.value); else est.servicos.delete(e.target.value);
+      document.getElementById("confirmado").hidden = true;
+      tudo();
+    });
+    document.getElementById("barbeiros").addEventListener("click", (e) => {
+      const b = e.target.closest(".barbeiro"); if (!b) return;
+      est.barbeiro = b.dataset.id;
+      document.querySelectorAll(".barbeiro").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      tudo();
+    });
+    document.getElementById("dias").addEventListener("click", (e) => {
+      const b = e.target.closest(".dia"); if (!b || b.disabled) return;
+      est.dia = dias[Number(b.dataset.i)];
+      document.querySelectorAll(".dia").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      tudo();
+    });
+    document.getElementById("horas").addEventListener("click", (e) => {
+      const b = e.target.closest(".hora"); if (!b) return;
+      est.hora = { ini: Number(b.dataset.ini), quem: b.dataset.quem };
+      document.querySelectorAll(".hora").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      atualizarResumo();
+    });
+    // Começa com o primeiro dia aberto selecionado
+    const primeiroAberto = document.querySelector(".dia:not(:disabled)");
+    if (primeiroAberto) primeiroAberto.click();
+
+    const regras = {
+      nome: (v) => (v.trim().length >= 2 ? "" : "Escreva seu nome."),
+      whats: (v) => (v.replace(/\D/g, "").length >= 10 ? "" : "Use DDD e número, ex.: (54) 99999-9999."),
+    };
+    function conferir(id) {
+      const c = document.getElementById(id), msg = regras[id](c.value);
+      document.getElementById("erro-" + id).textContent = msg; c.setAttribute("aria-invalid", String(!!msg)); return msg;
+    }
+    Object.keys(regras).forEach((id) => {
+      const c = document.getElementById(id);
+      c.addEventListener("blur", () => conferir(id));
+      c.addEventListener("input", () => { document.getElementById("erro-" + id).textContent = ""; c.removeAttribute("aria-invalid"); });
+    });
+    document.getElementById("form-agenda").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const erros = Object.keys(regras).filter(conferir);
+      if (erros.length) { document.getElementById(erros[0]).focus(); return; }
+      const quem = BARBEIROS.find((b) => b.id === est.hora.quem).nome;
+      for (let m = est.hora.ini; m < est.hora.ini + minutos(); m += 30) reservados.add(`${est.hora.quem}|${est.dia.toDateString()}|${m}`);
+      const ok = document.getElementById("confirmado");
+      const titulo = document.createElement("strong");
+      titulo.textContent = `Horário confirmado, ${document.getElementById("nome").value.trim().split(" ")[0]}`;
+      ok.replaceChildren(titulo, `${document.getElementById("r-quando").textContent} com ${quem}. Num site real, o lembrete chegaria no seu WhatsApp.`);
+      ok.hidden = false;
+      est.hora = null; tudo();
+    });
+
+    mapaExemplo(document.getElementById("mapa"), { pino: [480, 400], giro: 24 });
+
+    // Primeiro horário livre para um corte, mostrado no topo
+    (() => {
+      const agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
+      for (const [i, d] of dias.entries()) {
+        if (d.getDay() < 2) continue;
+        for (let ini = 540; ini + 40 <= 1200; ini += 30) {
+          if ((ini >= 720 && ini < 780) || (i === 0 && ini <= min + 30)) continue;
+          const quem = ["rafa", "diego"].find((b) => livre(b, d, ini, 40));
+          if (quem) { document.getElementById("proximo").textContent = `${i === 0 ? "hoje" : i === 1 ? "amanhã" : d.toLocaleDateString("pt-BR", { weekday: "long" })}, ${hhmm(ini)}, com ${BARBEIROS.find((b) => b.id === quem).nome}`; return; }
+        }
+      }
+    })();
+
+    document.querySelectorAll("[data-plano]").forEach((b) => b.addEventListener("click", () => avisoDemo(`Plano ${b.dataset.plano} escolhido. Num site real, abriria o pagamento da assinatura.`)));
+  
+  </script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+/* ---------- Abertura: o "o" do logo em tamanho gigante ---------- */
+:root { --bola: clamp(168px, min(27vw, 42svh), 400px); --folga: clamp(8px, 0.9vw, 14px); }
+
+.hero {
+  display: block;
+  padding: clamp(8px, 2.4svh, 28px) var(--gutter) clamp(48px, 6vw, 88px);
+}
+.hero h1 {
+  font-size: clamp(2.45rem, min(6.4vw, 10.4svh), 6rem);
+  line-height: 1.02; letter-spacing: -0.04em; word-spacing: 0.05em; max-width: none;
+}
+#frase { white-space: nowrap; }
+@media (min-width: 761px) { .hero h1 > span { display: inline; } .hero h1 { max-width: 17ch; } }
+
+.palco { position: relative; margin-top: clamp(28px, 4.4svh, 48px); }
+.chavao {
+  display: block; position: relative; width: 100%;
+  height: calc(var(--bola) + 2 * var(--folga));
+  padding: 0; border: 0; border-radius: 999px;
+  background: none; font: inherit; color: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.chavao:focus-visible { outline-width: 4px; outline-offset: 5px; border-radius: 999px; }
+.chavao-trilho {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+  background: var(--azul-painel);
+}
+.chavao-trilho img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transition: opacity 450ms ease-out, filter 900ms ease-out;
+}
+.chavao-trilho img.atual { opacity: 1; }
+
+.chavao-bola {
+  position: absolute; top: var(--folga); left: var(--folga);
+  width: var(--bola); height: var(--bola); border-radius: 50%;
+  background: #FFFFFF; color: #141A29;
+  display: grid; place-items: center; text-align: center;
+  box-shadow: 0 12px 32px rgba(12, 16, 25, 0.28);
+  transform: translateX(calc(100cqw - 100% - 2 * var(--folga)));
+  transition: transform 700ms var(--entrar), background-color 300ms ease-out;
+}
+.palco { container-type: inline-size; }
+.chavao-bola > span { grid-area: 1 / 1; transition: opacity 300ms ease-out; }
+.bola-on { padding: 0 12%; }
+.bola-on strong { display: block; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-size: calc(var(--bola) * 0.118); }
+.bola-on small { display: block; margin: 0.7em auto 0; max-width: 15ch; font-size: max(0.8rem, calc(var(--bola) * 0.05)); line-height: 1.35; color: #4B5563; text-wrap: balance; }
+.bola-off { font-weight: 800; letter-spacing: -0.04em; font-size: calc(var(--bola) * 0.2); opacity: 0; }
+.chavao-convite {
+  position: absolute; left: calc(var(--bola) + 2 * var(--folga)); right: 5%; top: 50%; translate: 0 -50%;
+  text-align: center; color: #EEF2F8; font-weight: 600; font-size: clamp(1.05rem, 1.8vw, 1.6rem);
+  opacity: 0;
+}
+
+/* Celular com o site de verdade, saindo do interruptor */
+.fone {
+  position: absolute; left: clamp(34px, 17cqw, 236px); bottom: calc(var(--bola) * -0.05);
+  height: calc(var(--bola) * 1.14); aspect-ratio: 390 / 765;
+  padding: calc(var(--bola) * 0.016); border-radius: calc(var(--bola) * 0.09);
+  background: #0C1019; box-shadow: 0 10px 24px rgba(12, 16, 25, 0.3);
+  transition: transform 700ms var(--entrar), opacity 300ms ease-out;
+}
+.fone-tela { display: block; position: relative; height: 100%; overflow: hidden; border-radius: calc(var(--bola) * 0.076); background: #0C1019; }
+.fone-tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity 450ms ease-out; }
+.fone-tela img.atual { opacity: 1; }
+.fone:focus-visible { border-radius: calc(var(--bola) * 0.09); }
+
+/* Ramos: linha simples logo abaixo */
+.hero .ramos { margin-top: clamp(28px, 3.8svh, 40px); gap: 4px 8px; }
+.hero .ramo { border: 0; padding: 0 16px; color: var(--txt-2); font-size: 1.05rem; }
+.hero .ramo:first-child { margin-left: -2px; }
+.hero .ramo[aria-pressed="true"] { background: var(--txt); color: var(--bg); }
+@media (hover: hover) { .hero .ramo:not([aria-pressed="true"]):hover { background: var(--bg-2); color: var(--txt); } }
+
+.hero-pe { margin-top: clamp(20px, 3svh, 32px); display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.hero-pe .lead { margin: 0; max-width: 58ch; font-size: 1.1rem; }
+.hero-pe .acoes { margin: 0; flex: none; }
+
+/* ---------- Luz apagada ---------- */
+[data-luz="apagada"] .chavao-trilho { background: #05070C; box-shadow: inset 0 0 0 1px #2A3450; }
+[data-luz="apagada"] .chavao-trilho img { filter: brightness(0.16) saturate(0.5); }
+[data-luz="apagada"] .chavao-bola { transform: none; background: #EEF2F8; }
+[data-luz="apagada"] .bola-on { opacity: 0; }
+[data-luz="apagada"] .bola-off, [data-luz="apagada"] .chavao-convite { opacity: 1; }
+[data-luz="apagada"] .fone { opacity: 0; transform: translateY(18%); pointer-events: none; }
+[data-luz="apagada"] .hero .ramo[aria-pressed="true"] { background: none; color: var(--txt-2); }
+@media (hover: hover) { [data-luz="apagada"] .chavao:hover .chavao-bola { transform: translateX(14px); } }
+
+@media (max-width: 960px) {
+  .hero-pe { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 760px) {
+  :root { --bola: clamp(150px, 46vw, 260px); }
+  .hero h1 { font-size: clamp(2.3rem, 11.4vw, 4.4rem); }
+  #frase { display: block; white-space: nowrap; }
+  .palco { margin-top: 36px; }
+  .fone { left: 9cqw; }
+  .hero .ramos { margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .chavao-convite { right: 8%; }
+}

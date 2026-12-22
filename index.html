@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Franceschetto | Sistemas e sites que ligam o seu negócio</title>
+  <meta name="description" content="Felipe Alencar Franceschetto cria sites, sistemas e identidades visuais para pequenos negócios e profissionais.">
+  <meta name="theme-color" content="#141A29">
+  <meta property="og:title" content="Franceschetto | Sistemas e sites que ligam o seu negócio">
+  <meta property="og:description" content="Sites, sistemas e identidade visual para o seu negócio passar confiança e vender mais pela internet.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://felipesiruis17.github.io/portfolio/">
+  <meta property="og:image" content="https://felipesiruis17.github.io/portfolio/og-imagem.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos-novo.css?v=2">
+  <link rel="stylesheet" href="abertura.css?v=3">
+  <script>
+    /* A página abre apagada. Quem volta de um exemplo já encontra a luz acesa. */
+    (function () {
+      var nav = performance.getEntriesByType("navigation")[0], acesa = null;
+      try { acesa = sessionStorage.getItem("acesa"); } catch (e) {}
+      if (!location.hash && !(acesa && nav && nav.type !== "reload")) document.documentElement.dataset.luz = "apagada";
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="topo-interno">
+      <div class="marca">
+        <a class="marca-link" href="#inicio" aria-label="Franceschetto, voltar ao início"><span class="wordmark" aria-hidden="true">Franceschett</span></a><button class="luz" type="button" role="switch" aria-checked="true" aria-label="Luz do site" title="Apagar a luz"><span class="mini-toggle" aria-hidden="true"></span></button>
+      </div>
+
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#exemplos">Exemplos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#monte">Monte seu projeto</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a class="nav-cta" href="#contato">Pedir orçamento</a>
+      </nav>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="menu-icone" aria-hidden="true"><i></i><i></i></span>
+        <span class="menu-texto">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <h1>Sites e sistemas que ligam <span id="frase">o seu negócio.</span></h1>
+
+      <div class="palco">
+        <button class="chavao" type="button" role="switch" aria-checked="true" aria-label="Ligar o seu negócio">
+          <span class="chavao-trilho" aria-hidden="true">
+            <img src="imagens/abertura/barbearia.webp" alt="" width="1800" height="760" data-site="barbearia" class=atual>
+            <img src="imagens/abertura/restaurante.webp?v=2" alt="" width="1800" height="760" data-site="restaurante">
+            <img src="imagens/abertura/clinica.webp?v=2" alt="" width="1800" height="760" data-site="clinica">
+            <img src="imagens/abertura/produtos.webp" alt="" width="1800" height="760" data-site="produtos">
+            <img src="imagens/abertura/imobiliaria.webp?v=2" alt="" width="1800" height="760" data-site="imobiliaria">
+            <img src="imagens/abertura/turismo.webp" alt="" width="1800" height="760" data-site="turismo">
+            <span class="chavao-convite">Está escuro aqui.</span>
+          </span>
+          <span class="chavao-bola" aria-hidden="true">
+            <span class="bola-off">Ligar</span>
+            <span class="bola-on"><strong id="aviso-titulo">Novo horário</strong><small id="aviso-texto">Corte e barba, sexta às 15h</small></span>
+          </span>
+        </button>
+        <a class="fone" href="exemplos/barbearia.html" id="fone" aria-label="Abrir o exemplo de barbearia">
+          <span class="fone-tela">
+            <img src="imagens/abertura/cel-barbearia.webp" alt="" width="390" height="844" data-site="barbearia" class=atual>
+            <img src="imagens/abertura/cel-restaurante.webp?v=2" alt="" width="390" height="844" data-site="restaurante">
+            <img src="imagens/abertura/cel-clinica.webp?v=2" alt="" width="390" height="844" data-site="clinica">
+            <img src="imagens/abertura/cel-produtos.webp" alt="" width="390" height="844" data-site="produtos">
+            <img src="imagens/abertura/cel-imobiliaria.webp?v=2" alt="" width="390" height="844" data-site="imobiliaria">
+            <img src="imagens/abertura/cel-turismo.webp" alt="" width="390" height="844" data-site="turismo">
+          </span>
+        </a>
+      </div>
+
+      <div class="ramos" role="group" aria-label="Qual é o seu tipo de negócio?">
+          <button type="button" class="ramo" aria-pressed="true" data-site="barbearia" data-frase="a sua barbearia" data-titulo="Novo horário" data-texto="Corte e barba, sexta às 15h">Barbearia</button>
+          <button type="button" class="ramo" aria-pressed="false" data-site="restaurante" data-frase="o seu restaurante" data-titulo="Nova reserva" data-texto="4 pessoas, sábado às 20h">Restaurante</button>
+          <button type="button" class="ramo" aria-pressed="false" data-site="clinica" data-frase="a sua clínica" data-titulo="Nova consulta" data-texto="Avaliação, terça às 8h45">Clínica</button>
+          <button type="button" class="ramo" aria-pressed="false" data-site="produtos" data-frase="a sua loja" data-titulo="Novo pedido" data-texto="2 cafés, retirada hoje">Loja</button>
+          <button type="button" class="ramo" aria-pressed="false" data-site="imobiliaria" data-frase="a sua imobiliária" data-titulo="Nova visita" data-texto="Casa de 3 quartos, quinta às 10h">Imobiliária</button>
+          <button type="button" class="ramo" aria-pressed="false" data-site="turismo" data-frase="a sua agência" data-titulo="Nova viagem" data-texto="2 pessoas, saída em janeiro">Turismo</button>
+      </div>
+
+      <div class="hero-pe">
+        <p class="lead">Sou Felipe Alencar Franceschetto. Crio sites, sistemas e identidades visuais para quem quer ser encontrado, passar confiança e vender mais pela internet.</p>
+        <div class="acoes">
+          <a class="btn btn-principal" data-link="whatsapp" href="#contato">Conversar no WhatsApp</a>
+          <a class="btn btn-secundario" href="#monte">Montar meu projeto</a>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" id="estado-demo"></p>
+    </section>
+
+    <section class="secao" id="projetos" aria-labelledby="t-projetos">
+      <h2 id="t-projetos">Quem já ligou o negócio comigo</h2>
+      <p class="intro">Negócios reais que já estão funcionando com o meu trabalho.</p>
+      <div class="projetos">
+        <figure class="projeto">
+          <div class="capa capa-destri">
+            <img src="imagens/destri.png" alt="Logo Destri Insumos Agrícolas, 50 anos" loading="lazy" width="2809" height="891">
+          </div>
+          <figcaption>
+            <p class="tipo">Site</p>
+            <h3>Destri Insumos Agrícolas</h3>
+            <p>Site da Destri, empresa de insumos agrícolas com 50 anos de história, para apresentar a empresa e seus produtos aos produtores da região.</p>
+          </figcaption>
+        </figure>
+        <figure class="projeto">
+          <div class="capa capa-ef">
+            <img src="imagens/ef-odontologia.png" alt="Logo EF Odontologia, laboratório de prótese dentária" loading="lazy" width="1774" height="887">
+          </div>
+          <figcaption>
+            <p class="tipo">Sistema</p>
+            <h3>EF Odontologia</h3>
+            <p>Sistema sob medida para o laboratório de prótese dentária EF Odontologia organizar os trabalhos, os pedidos e os relatórios do dia a dia.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="secao" id="exemplos" aria-labelledby="t-exemplos">
+      <h2 id="t-exemplos">Teste um site como o seu</h2>
+      <p class="intro">Sites de demonstração, com empresas fictícias, para você ver na prática o que dá para ter. Abra, clique e teste à vontade.</p>
+      <div class="exemplos">
+        <a class="exemplo" href="exemplos/produtos.html">
+          <div class="mini-tela"><img src="imagens/sites/produtos.webp?v=3" alt="" loading="lazy" width="1440" height="900"></div>
+          <div class="exemplo-texto">
+            <h3>Loja de produtos</h3>
+            <p>O cliente compara os cafés, monta a sacola e pede pelo WhatsApp. Com frete grátis e receita.</p>
+            <span class="ver">Abrir exemplo</span>
+          </div>
+        </a>
+        <a class="exemplo" href="exemplos/turismo.html">
+          <div class="mini-tela"><img src="imagens/sites/turismo.webp?v=3" alt="" loading="lazy" width="1440" height="900"></div>
+          <div class="exemplo-texto">
+            <h3>Turismo e viagens</h3>
+            <p>Mapa com a rota, roteiro dia a dia, próximas saídas e preço pelo número de pessoas.</p>
+            <span class="ver">Abrir exemplo</span>
+          </div>
+        </a>
+        <a class="exemplo" href="exemplos/restaurante.html">
+          <div class="mini-tela"><img src="imagens/sites/restaurante.webp?v=5" alt="" loading="lazy" width="1440" height="900"></div>
+          <div class="exemplo-texto">
+            <h3>Restaurante</h3>
+            <p>O prato de cada dia, cardápio com fotos e reserva com horários livres.</p>
+            <span class="ver">Abrir exemplo</span>
+          </div>
+        </a>
+        <a class="exemplo" href="exemplos/clinica.html">
+          <div class="mini-tela"><img src="imagens/sites/clinica.webp?v=4" alt="" loading="lazy" width="1440" height="900"></div>
+          <div class="exemplo-texto">
+            <h3>Clínica e consultório</h3>
+            <p>Para quem tem medo de dentista: cada medo com resposta e agendamento em 3 etapas.</p>
+            <span class="ver">Abrir exemplo</span>
+          </div>
+        </a>
+        <a class="exemplo" href="exemplos/imobiliaria.html">
+          <div class="mini-tela"><img src="imagens/sites/imobiliaria.webp?v=4" alt="" loading="lazy" width="1440" height="900"></div>
+          <div class="exemplo-texto">
+            <h3>Imobiliária</h3>
+            <p>Uma visita cômodo por cômodo, com parcela na hora e estimativa do seu imóvel.</p>
+            <span class="ver">Abrir exemplo</span>
+          </div>
+        </a>
+        <a class="exemplo" href="exemplos/barbearia.html">
+          <div class="mini-tela"><img src="imagens/sites/barbearia.webp?v=3" alt="" loading="lazy" width="1440" height="900"></div>
+          <div class="exemplo-texto">
+            <h3>Barbearia e salão</h3>
+            <p>Agendamento por serviço e barbeiro, com preço e tempo somados na hora.</p>
+            <span class="ver">Abrir exemplo</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="secao" id="servicos" aria-labelledby="t-servicos">
+      <h2 id="t-servicos">O que eu faço por você</h2>
+      <div class="servicos">
+        <article class="servico servico-azul">
+          <h3>Sites e sistemas</h3>
+          <p>Da página que apresenta seu trabalho até o sistema que organiza seu dia a dia.</p>
+          <ul>
+            <li>Site institucional e landing page</li>
+            <li>Loja virtual e catálogo de produtos</li>
+            <li>Sistemas web sob medida (agenda, cadastro, estoque, financeiro)</li>
+            <li>Site rápido, aparecendo no Google e funcionando no celular</li>
+          </ul>
+        </article>
+        <article class="servico">
+          <h3>Design e identidade</h3>
+          <p>Uma marca coerente faz o cliente lembrar de você e confiar antes de te conhecer.</p>
+          <ul>
+            <li>Criação de logo e identidade visual</li>
+            <li>Paleta de cores, tipografia e manual da marca</li>
+            <li>Artes para Instagram e materiais impressos</li>
+            <li>Cartão de visita e papelaria</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao" id="monte" aria-labelledby="t-monte">
+      <h2 id="t-monte">Monte o seu projeto</h2>
+      <p class="intro">Ligue o que o seu negócio precisa. O pedido chega pronto no meu WhatsApp e eu respondo com a proposta.</p>
+
+      <div class="monte">
+        <form class="opcoes" id="opcoes" aria-label="Itens do projeto">
+          <fieldset>
+            <legend>Site e sistema</legend>
+            <label class="opcao"><input type="checkbox" role="switch" name="item" value="Site de apresentação"><span class="chave" aria-hidden="true"></span><span class="opcao-texto"><strong>Site de apresentação</strong><small>Mostra sua empresa, serviços e contatos</small></span></label>
+            <label class="opcao"><input type="checkbox" role="switch" name="item" value="Loja virtual ou catálogo"><span class="chave" aria-hidden="true"></span><span class="opcao-texto"><strong>Loja virtual ou catálogo</strong><small>Clientes veem e pedem seus produtos</small></span></label>
+            <label class="opcao"><input type="checkbox" role="switch" name="item" value="Agendamento online"><span class="chave" aria-hidden="true"></span><span class="opcao-texto"><strong>Agendamento online</strong><small>Clientes marcam horário sozinhos</small></span></label>
+            <label class="opcao"><input type="checkbox" role="switch" name="item" value="Sistema de gestão (estoque, vendas, financeiro)"><span class="chave" aria-hidden="true"></span><span class="opcao-texto"><strong>Sistema de gestão</strong><small>Estoque, vendas, cobranças e relatórios</small></span></label>
+          </fieldset>
+          <fieldset>
+            <legend>Marca e design</legend>
+            <label class="opcao"><input type="checkbox" role="switch" name="item" value="Logo e identidade visual"><span class="chave" aria-hidden="true"></span><span class="opcao-texto"><strong>Logo e identidade visual</strong><small>Logo, cores e fontes da sua marca</small></span></label>
+            <label class="opcao"><input type="checkbox" role="switch" name="item" value="Artes para Instagram"><span class="chave" aria-hidden="true"></span><span class="opcao-texto"><strong>Artes para Instagram</strong><small>Posts e stories no padrão da marca</small></span></label>
+            <label class="opcao"><input type="checkbox" role="switch" name="item" value="Cartão de visita"><span class="chave" aria-hidden="true"></span><span class="opcao-texto"><strong>Cartão de visita</strong><small>Impresso e digital para o WhatsApp</small></span></label>
+          </fieldset>
+        </form>
+
+        <aside class="resumo" aria-labelledby="t-resumo">
+          <h3 id="t-resumo">Seu projeto</h3>
+          <p class="resumo-vazio" id="resumo-vazio">Ligue pelo menos um item da lista para montar o seu pedido.</p>
+          <ul class="resumo-lista" id="resumo-lista" aria-live="polite"></ul>
+          <a class="btn btn-principal resumo-cta" id="resumo-cta" href="#monte" aria-disabled="true">Enviar pedido no WhatsApp</a>
+          <p class="resumo-nota">Sem compromisso. O valor vem fechado na proposta.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="secao-escura" id="processo" aria-labelledby="t-processo">
+      <div class="secao">
+        <h2 id="t-processo">Como trabalho, do primeiro oi à entrega</h2>
+        <ol class="etapas">
+          <li>
+            <h3>Conversa</h3>
+            <p>Você me conta sobre seu negócio, seu público e o que precisa resolver.</p>
+          </li>
+          <li>
+            <h3>Proposta</h3>
+            <p>Envio escopo, prazo e valor fechados por escrito. Sem surpresa no meio do caminho.</p>
+          </li>
+          <li>
+            <h3>Criação</h3>
+            <p>Você acompanha cada etapa e pode pedir ajustes antes de aprovar.</p>
+          </li>
+          <li>
+            <h3>Entrega e suporte</h3>
+            <p>Coloco no ar, explico como usar e continuo disponível depois da entrega.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao secao-dupla" aria-labelledby="t-confianca">
+      <h2 id="t-confianca">Por que trabalhar comigo</h2>
+      <dl class="garantias">
+        <div><dt>Tudo combinado por escrito</dt><dd>Escopo, prazo e valor definidos antes de começar.</dd></div>
+        <div><dt>Pagamento em etapas</dt><dd>Você paga conforme o projeto avança.</dd></div>
+        <div><dt>Atendimento direto</dt><dd>Você fala comigo, não com um intermediário.</dd></div>
+        <div><dt>Suporte após a entrega</dt><dd>Ajustes e dúvidas resolvidos depois que tudo estiver no ar.</dd></div>
+      </dl>
+    </section>
+
+    <section class="secao secao-dupla" id="duvidas" aria-labelledby="t-duvidas">
+      <div>
+        <h2 id="t-duvidas">Dúvidas frequentes</h2>
+        <p class="intro">Ficou outra pergunta? <a class="link" data-link="whatsapp" href="#contato">Pergunte no WhatsApp</a></p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Quanto custa um site ou sistema?</summary>
+          <p>Depende do tamanho do projeto. Depois de uma conversa rápida sobre o que você precisa, envio uma proposta com valor fechado, sem cobrança extra no meio do caminho.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo leva para ficar pronto?</summary>
+          <p>O prazo vem escrito na proposta. Sites de apresentação costumam ser mais rápidos; sistemas sob medida levam mais tempo porque são feitos para a rotina do seu negócio.</p>
+        </details>
+        <details>
+          <summary>Preciso já ter domínio e hospedagem?</summary>
+          <p>Não. Se você ainda não tiver, eu te ajudo a escolher e registrar, e deixo tudo configurado no seu nome.</p>
+        </details>
+        <details>
+          <summary>O site vai funcionar no celular?</summary>
+          <p>Sim. Todo projeto é feito para funcionar bem no celular, no tablet e no computador.</p>
+        </details>
+        <details>
+          <summary>E se eu precisar mudar algo depois da entrega?</summary>
+          <p>Depois que tudo estiver no ar, continuo disponível para ajustes e dúvidas. Mudanças maiores são combinadas antes, por escrito.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contato" id="contato" aria-labelledby="t-contato">
+      <div>
+        <h2 id="t-contato">Vamos ligar o seu negócio?</h2>
+        <p>Me chame no canal que preferir. Respondo em até um dia útil com as próximas etapas.</p>
+      </div>
+      <ul class="canais">
+        <li><a data-link="whatsapp" href="#">Chamar no WhatsApp<span>Resposta mais rápida</span></a></li>
+        <li><a data-link="instagram" href="#" target="_blank" rel="noopener">Seguir no Instagram<span data-texto="instagram"></span></a></li>
+        <li><a data-link="linkedin" href="#" target="_blank" rel="noopener">Ver perfil no LinkedIn<span>Felipe Alencar Franceschetto</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <a class="whats-flutuante" data-link="whatsapp" href="#contato" aria-hidden="true" tabindex="-1">Chamar no WhatsApp</a>
+
+  <footer class="rodape">
+    <div class="rodape-icones">
+      <img src="logo.svg" alt="" width="40" height="40">
+      <img src="logo-f.svg" alt="" width="40" height="40">
+    </div>
+    <p>Franceschetto. Felipe Alencar Franceschetto, <span id="ano"></span>.</p>
+    <p class="dica">Dica: o “o” do logo lá em cima é um interruptor de verdade.</p>
+  </footer>
+
+  <script src="abertura.js?v=2"></script>
+</body>
+</html>
